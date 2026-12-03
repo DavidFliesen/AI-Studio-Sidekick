@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Studio Sidekick — Learn Reallusion AI Studio</title>
+<meta name="description" content="An unofficial, visual study guide for Reallusion AI Studio: models, AI Points, iClone vs Character Creator, CC4 vs CC5, production planning and a ventriloquist two-shot playbook.">
+<meta name="theme-color" content="#0d1226">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AI Sidekick">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#0d1226;color:#e8ecff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
+a{color:#2dd4bf}
+header.top{background:#0d1226;padding:14px 16px 8px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;border-bottom:1px solid #1f2850}
+header.top img{width:44px;height:44px;border-radius:11px}
+header.top h1{font-size:20px;line-height:1.1;letter-spacing:.2px}
+header.top p{font-size:12.5px;color:#9aa4d6}
+.ver{margin-left:auto;font-size:11px;background:#1d2550;color:#ffd166;border:1px solid #33407a;border-radius:20px;padding:3px 9px;white-space:nowrap}
+nav.tabs{position:sticky;top:0;z-index:20;background:#0d1226;border-bottom:1px solid #1f2850;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;padding:6px 8px;gap:6px;scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs button{flex:0 0 auto;background:#161d3a;color:#c9d0f5;border:1px solid #26305c;border-radius:22px;padding:8px 14px;font-size:14px;font-weight:600;cursor:pointer}
+nav.tabs button.on{background:#2dd4bf;color:#06201d;border-color:#2dd4bf}
+main{max-width:980px;margin:0 auto;padding:14px 14px 90px}
+section.tab{display:none}
+section.tab.on{display:block}
+h2{font-size:22px;margin:6px 0 10px}
+h3{font-size:17px;margin:18px 0 8px;color:#ffd166}
+h4{font-size:15px;margin:10px 0 4px;color:#a78bfa}
+p{margin:6px 0}
+.muted{color:#9aa4d6}
+.small{font-size:13px}
+.card{background:#161d3a;border:1px solid #26305c;border-radius:14px;padding:14px;margin:10px 0}
+.card.hl{border-color:#2dd4bf}
+.card.warn{border-color:#ff7a6b;background:#2a1a2a}
+.card.gold{border-color:#ffd166}
+.grid{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:1fr 1fr 1fr}}
+ul.list{margin:6px 0 6px 20px}
+ul.list li{margin:4px 0}
+.pill{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:12px;margin:2px 4px 2px 0;background:#26305c;color:#c9d0f5}
+.pill.t{background:#11423f;color:#5eead4}
+.pill.g{background:#4a3c10;color:#ffd166}
+.pill.c{background:#4a1f22;color:#ff9a8f}
+.pill.v{background:#2e2557;color:#c4b5fd}
+.cost{display:inline-block;min-width:44px;text-align:center;font-weight:800;border-radius:8px;padding:1px 6px;font-size:13px}
+.c1{background:#123d2a;color:#4ade80}.c2{background:#11423f;color:#5eead4}.c3{background:#4a3c10;color:#ffd166}.c4{background:#4a1f22;color:#ff9a8f}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid #26305c;vertical-align:top}
+th{color:#9aa4d6;font-weight:600;font-size:12.5px;text-transform:uppercase;letter-spacing:.4px}
+.tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.yes{color:#4ade80;font-weight:800}.no{color:#f87171;font-weight:800}.part{color:#ffd166;font-weight:800}
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0}
+.flow .step{flex:1 1 130px;background:#1b2347;border:1px solid #33407a;border-radius:12px;padding:10px;font-size:13.5px;position:relative}
+.flow .step b{display:block;font-size:14px;color:#2dd4bf;margin-bottom:2px}
+.flow .arrow{align-self:center;color:#ffd166;font-weight:900;font-size:20px}
+.ladder{margin:10px 0}
+.rung{display:flex;align-items:center;gap:8px;margin:6px 0}
+.rung .lab{width:120px;font-size:13px;flex:0 0 120px}
+.rung .bar{height:26px;border-radius:7px;display:flex;align-items:center;padding:0 8px;font-size:12.5px;font-weight:800;color:#0d1226;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.chips button{background:#161d3a;color:#c9d0f5;border:1px solid #33407a;border-radius:18px;padding:6px 12px;font-size:13.5px;font-weight:600;cursor:pointer}
+.chips button.on{background:#a78bfa;color:#160f33;border-color:#a78bfa}
+label.f{display:block;font-size:13px;color:#9aa4d6;margin:10px 0 4px}
+select,input[type=text],input[type=number],textarea{width:100%;background:#0f1530;color:#e8ecff;border:1px solid #33407a;border-radius:10px;padding:10px;font-size:16px;font-family:inherit}
+textarea{min-height:90px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row > *{flex:1 1 120px}
+button.btn{background:#2dd4bf;color:#06201d;border:0;border-radius:10px;padding:10px 14px;font-weight:800;font-size:14.5px;cursor:pointer;margin:6px 6px 0 0}
+button.btn.alt{background:#26305c;color:#e8ecff}
+button.btn.red{background:#4a1f22;color:#ff9a8f}
+.big{font-size:28px;font-weight:900;color:#ffd166;line-height:1.1}
+.out{background:#0f1530;border:1px dashed #33407a;border-radius:10px;padding:12px;font-size:14.5px;white-space:pre-wrap;margin-top:8px}
+details{background:#161d3a;border:1px solid #26305c;border-radius:12px;margin:8px 0;padding:0 12px}
+details summary{cursor:pointer;padding:11px 0;font-weight:700;list-style:none}
+details summary::-webkit-details-marker{display:none}
+details summary:before{content:"+ ";color:#2dd4bf;font-weight:900}
+details[open] summary:before{content:"\2212  ";}
+details > div{padding:0 0 12px}
+.check{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid #222b55;cursor:pointer}
+.check:last-child{border-bottom:0}
+.box{flex:0 0 22px;height:22px;border-radius:6px;border:2px solid #33407a;display:flex;align-items:center;justify-content:center;font-weight:900;color:#06201d;font-size:14px;margin-top:1px}
+.check.done .box{background:#2dd4bf;border-color:#2dd4bf}
+.check.done span.t{color:#7f89b8;text-decoration:line-through}
+.model{background:#161d3a;border:1px solid #26305c;border-radius:14px;padding:12px;margin:10px 0}
+.model h4{margin:0 0 4px;color:#e8ecff;font-size:16px}
+.model .rows{margin:8px 0}
+.model .r{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;padding:4px 0;border-bottom:1px dashed #26305c}
+.model .r:last-child{border-bottom:0}
+.planrow{background:#1b2347;border:1px solid #33407a;border-radius:12px;padding:10px;margin:8px 0}
+.planrow .row > *{flex:1 1 90px}
+.totals{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0}
+.totals .t{flex:1 1 140px;background:#0f1530;border:1px solid #33407a;border-radius:12px;padding:10px}
+.totals .t b{display:block;font-size:22px;color:#ffd166}
+.stage{display:grid;grid-template-columns:1fr;gap:8px}
+.stage svg{width:100%;height:auto;background:#0f1530;border-radius:12px;border:1px solid #26305c}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2dd4bf;color:#06201d;font-weight:800;padding:10px 16px;border-radius:22px;display:none;z-index:50}
+.matrix button{display:block;width:100%;text-align:left;background:#161d3a;color:#e8ecff;border:1px solid #26305c;border-radius:12px;padding:11px 12px;margin:6px 0;font-size:14.5px;cursor:pointer}
+.matrix button.on{border-color:#ffd166;background:#22264a}
+.answer{display:none}
+.answer.on{display:block}
+footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7f89b8}
+</style>
+</head>
+<body>
+<header class="top">
+  <img src="icons/icon-192.png" alt="">
+  <div>
+    <h1>AI Studio Sidekick</h1>
+    <p>Learn Reallusion AI Studio and spend your points wisely</p>
+  </div>
+  <span class="ver" id="verBadge">v1.0.1</span>
+</header>
+
+<nav class="tabs" id="tabs">
+  <button data-tab="start" class="on">Start</button>
+  <button data-tab="models">Models</button>
+  <button data-tab="credits">Points &amp; $</button>
+  <button data-tab="tools">iClone vs CC</button>
+  <button data-tab="cc">CC4 vs CC5</button>
+  <button data-tab="workflow">Plan Workflow</button>
+  <button data-tab="vent">Vent Act</button>
+  <button data-tab="sources">Sources</button>
+</nav>
+
+<main>
+
+<!-- ================= START ================= -->
+<section class="tab on" id="tab-start">
+  <h2>What AI Studio actually is</h2>
+  <div class="card hl">
+    <p><b>AI Studio</b> is Reallusion's <b>standalone desktop app</b> (v1.1) for AI image and video generation. It runs on its own, but when you connect <b>iClone</b> or <b>Character Creator</b>, your 3D scene becomes the "director" — it tells the AI where characters stand, how they move and where the camera goes.</p>
+    <p>Every generation runs in Reallusion's cloud and is paid for with <b>AI Points</b> (100 points = $1). Your 3D work in iClone/CC is <b>free</b> — so the whole money-saving game is: <span class="pill t">do the thinking in 3D</span> <span class="pill g">spend points only on the final look</span></p>
+  </div>
+
+  <h3>The big picture</h3>
+  <div class="flow">
+    <div class="step"><b>1. Character Creator</b>Build or tweak the 3D actor. Make an <i>AI Actor</i> (iModel) from it.<br><span class="pill t">0 pts to build</span></div>
+    <div class="arrow">&#10140;</div>
+    <div class="step"><b>2. iClone 8</b>Stage both actors, set the camera, lip-sync your voice clips, block the comedy beats.<br><span class="pill t">0 pts</span></div>
+    <div class="arrow">&#10140;</div>
+    <div class="step"><b>3. AI Studio</b>3D to Image (test the look) then 3D to Video (the shot).<br><span class="pill g">points spent here</span></div>
+    <div class="arrow">&#10140;</div>
+    <div class="step"><b>4. Edit</b>Cut shots together, add your clean audio, upscale only keepers.<br><span class="pill t">0 pts (except upscale)</span></div>
+  </div>
+
+  <h3>The 5 ways to make something in AI Studio</h3>
+  <div class="grid two">
+    <div class="card"><h4>1 · 3D to Image / 3D to Video</h4><p class="small">Your iClone/CC scene guides pose, camera and motion. <b>Most control, fewest wasted takes.</b> Needs iClone or CC connected.</p></div>
+    <div class="card"><h4>2 · Start frame + references</h4><p class="small">Begin from a still image, add AI Actors and voice references. Good when the still already nails the shot.</p></div>
+    <div class="card"><h4>3 · Reference-only</h4><p class="small">No start frame — the video is built from AI Actors, images and voice scripts. Fast to set up, least predictable.</p></div>
+    <div class="card"><h4>4 · Prompt-assisted</h4><p class="small">Camera / lighting / style presets, "image to prompt", then upscale. Watch for leftover presets — they fight your prompt.</p></div>
+    <div class="card"><h4>5 · Multi-actor scenes</h4><p class="small">Several AI Actors in one shot, each called by its <b>trigger name</b> in the prompt or tied to a 3D character. This is your vent act.</p></div>
+    <div class="card"><h4>Bonus · Talking Avatar</h4><p class="small">Animate a still of 1 or 2 people with dialogue (InfiniteTalk). The cheapest talking shot — but little control over reactions.</p></div>
+  </div>
+
+  <h3>Setup checklist (your versions)</h3>
+  <div class="card" id="setupChecklist"></div>
+
+  <h3>Key words, explained</h3>
+  <div id="glossary"></div>
+</section>
+
+<!-- ================= MODELS ================= -->
+<section class="tab" id="tab-models">
+  <h2>Which model for which job</h2>
+  <p class="muted small">Costs are AI Points from Reallusion's AI Cloud Plans page (checked Dec 3, 2026). Video prices are <b>per 5 seconds</b>. Colors: <span class="cost c1">cheap</span> <span class="cost c2">fair</span> <span class="cost c3">pricey</span> <span class="cost c4">expensive</span></p>
+
+  <div class="card gold">
+    <h4>Quick picks for your project</h4>
+    <table>
+      <tr><th>Job</th><th>Pick</th><th>Cost</th></tr>
+      <tr><td>Test the look of the two-shot</td><td>Nano Banana Pro — 3D to Image (flat price, even with 2 actors)</td><td><span class="cost c1">17</span></td></tr>
+      <tr><td>Rehearse motion &amp; timing</td><td>Seedance 2.5 Flash 3D to Video 480p, or 2.5 Draft</td><td><span class="cost c2">50–70</span></td></tr>
+      <tr><td>Reaction close-ups (no talking)</td><td>Seedance 2.5 Flash 3D to Video 720p</td><td><span class="cost c2">75</span></td></tr>
+      <tr><td>Talking two-shot, identity matters</td><td>Seedance 2.0 3D to Video 720p</td><td><span class="cost c3">150</span></td></tr>
+      <tr><td>Quick talking test from a still</td><td>InfiniteTalk (1–2 people)</td><td><span class="cost c2">35</span></td></tr>
+      <tr><td>Sharpen a keeper to 1080p+</td><td>Video Upscale</td><td><span class="cost c2">60</span></td></tr>
+    </table>
+  </div>
+
+  <div class="chips" id="modelFilter"></div>
+  <div id="modelList"></div>
+</section>
+
+<!-- ================= CREDITS ================= -->
+<section class="tab" id="tab-credits">
+  <h2>Points &amp; dollars</h2>
+  <div class="card hl">
+    <p><b>The math:</b> 100 AI Points = $1. Top-ups are $10 / 1,000 points. The plans come out to roughly the <b>same price per point</b> as top-ups — so you subscribe for the license, features and monthly allowance, not for a bulk discount. Yearly billing is listed at 20% off.</p>
+  </div>
+  <div class="tablewrap card">
+    <table>
+      <tr><th>Plan</th><th>Points / month</th><th>Price</th><th>Use rights</th></tr>
+      <tr><td>Free</td><td>500 (starter gift)</td><td>$0</td><td>Testing / personal</td></tr>
+      <tr><td>Starter</td><td>1,100</td><td>~$11/mo</td><td>Personal &amp; social (per launch notes)</td></tr>
+      <tr><td>Standard</td><td>3,500</td><td>~$35/mo</td><td>Commercial (per launch notes)</td></tr>
+      <tr><td>Pro</td><td>9,500</td><td>~$95/mo</td><td>Commercial + project sharing</td></tr>
+    </table>
+    <p class="small muted">Dollar prices come from a third-party comparison (Nov 2026); the official plans page lists points but showed a holiday sale instead of base prices. <b>Before you post monetized work for Cibola Studios or ARTEZIQ, confirm on the plans page which tier grants commercial use.</b> Point expiry and refunds for failed jobs aren't stated there either — ask support.</p>
+  </div>
+
+  <h3>What a month of points buys</h3>
+  <div class="card" id="buyChart"></div>
+
+  <h3>Credit calculator</h3>
+  <div class="card" id="calc">
+    <label class="f">Model &amp; mode</label>
+    <select id="calcOpt"></select>
+    <div class="row">
+      <div><label class="f" id="calcQtyLab">Seconds</label><input type="number" id="calcQty" min="1" value="5"></div>
+      <div><label class="f">Attempts (takes)</label><input type="number" id="calcTries" min="1" value="3"></div>
+    </div>
+    <div class="totals">
+      <div class="t">Points<b id="calcPts">0</b></div>
+      <div class="t">Dollars<b id="calcUsd">$0</b></div>
+      <div class="t">% of Starter month<b id="calcPct">0%</b></div>
+    </div>
+    <p class="small muted" id="calcNote"></p>
+  </div>
+
+  <h3>Where points leak (and the fix)</h3>
+  <div id="leaks"></div>
+
+  <h3>Zero-point tools you already own</h3>
+  <div class="card">
+    <ul class="list">
+      <li><b>Your own voice clips</b> — skip TTS and voice cloning entirely.</li>
+      <li><b>iClone AccuLips</b> — lip-sync from audio on your machine. Exact control of how much each mouth moves (the key to the vent trick).</li>
+      <li><b>iClone keyframes, Face Key, Face Puppet</b> — eye darts, head turns, brow raises for comedic reactions.</li>
+      <li><b>iClone camera + viewport</b> — rehearse framing and timing as many times as you like.</li>
+      <li><b>Your video editor</b> — cut on reactions, lay your clean audio over AI shots, trim bad frames.</li>
+    </ul>
+    <p class="small muted">Voice Performer (new in iClone, Dec 2026) adds expressive emotion from audio, but it costs 30 points per apply (up to 60 s). AccuLips is the free option.</p>
+  </div>
+</section>
+
+<!-- ================= TOOLS ================= -->
+<section class="tab" id="tab-tools">
+  <h2>iClone 8 vs Character Creator vs AI Studio alone</h2>
+  <div class="grid three">
+    <div class="card"><h4>Character Creator</h4><p class="small"><b>The dressing room.</b> One character at a time, standing still. Build, outfit and morph. Create an AI Actor from it. 3D to Image for portraits, turnarounds and costume tests.</p></div>
+    <div class="card hl"><h4>iClone 8</h4><p class="small"><b>The stage.</b> Anything that moves or has timing: two actors together, camera moves, lip-sync, reactions, blocking. The home of 3D to Video.</p></div>
+    <div class="card"><h4>AI Studio alone</h4><p class="small"><b>The sketchbook.</b> Quick ideas, reference-only clips, talking avatars from a still, image edits — when you don't need exact staging.</p></div>
+  </div>
+
+  <h3>Tap what you want to do</h3>
+  <div class="matrix" id="toolMatrix"></div>
+  <div class="card gold" id="toolAnswer"><p class="muted">Pick a goal above to see the recommended route.</p></div>
+
+  <h3>Version requirements (AI Studio 1.1)</h3>
+  <div class="card">
+    <table>
+      <tr><th>App</th><th>Minimum to connect</th></tr>
+      <tr><td>iClone</td><td>8.75</td></tr>
+      <tr><td>Character Creator 4</td><td>4.73</td></tr>
+      <tr><td>Character Creator 5</td><td>5.13</td></tr>
+    </table>
+    <p class="small muted">Only <b>3D to Image, 3D to Video</b> and <b>Create AI Actor from 3D</b> need iClone/CC. Since CC 5.13 / 4.73, AI Studio is a separate program, opened from the <b>Render</b> menu. Update through the Reallusion Hub.</p>
+  </div>
+</section>
+
+<!-- ================= CC4 vs CC5 ================= -->
+<section class="tab" id="tab-cc">
+  <h2>CC4 vs CC5 — for AI Studio work</h2>
+  <div class="card hl">
+    <p><b>Short answer:</b> both connect to AI Studio and can do all three 3D features. The AI <b>repaints the surface</b> in 3D to Video — it mostly reads pose, depth, outlines and camera. So CC5's extra mesh detail matters far less here than it would for a traditional render.</p>
+  </div>
+  <div class="tablewrap card">
+    <table>
+      <tr><th>Capability</th><th>CC4 (4.73)</th><th>CC5 (5.13)</th></tr>
+      <tr><td>Connect to AI Studio</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>3D to Image / 3D to Video</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Create AI Actor from 3D</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Base mesh detail</td><td class="part">Mid-poly, normal maps</td><td class="yes">HD base, up to 16× detail, 8K skin</td></tr>
+      <tr><td>Facial expression system</td><td class="part">Basic blendshapes</td><td class="yes">HD Expression Profile, sticky lips, eyelid constraints, wrinkles</td></tr>
+      <tr><td>AI 3D Generator (image/text to mesh)</td><td class="no">No</td><td class="yes">CC 5.2+ (uses AI Points)</td></tr>
+      <tr><td>CC Wrap (any humanoid mesh to CC rig)</td><td class="no">No</td><td class="yes">CC 5.2+</td></tr>
+      <tr><td>AccuFACE 2 facial mocap tuning</td><td class="part">Older profile</td><td class="yes">Optimized for CC5 HD</td></tr>
+      <tr><td>RTX path-traced render</td><td class="no">No</td><td class="yes">Open beta (CC5 / iClone 8)</td></tr>
+      <tr><td>AccuRIG (rig a static model)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+    </table>
+  </div>
+
+  <h3>What it means for the vent act</h3>
+  <div class="grid two">
+    <div class="card"><h4>Stay on CC4 if…</h4><ul class="list small">
+      <li>You use CC characters as <b>stand-ins</b> that AI Actors (built from your photos) paint over.</li>
+      <li>Shots are medium two-shots, not extreme face close-ups.</li>
+      <li>You'd rather spend the upgrade money on points.</li>
+    </ul></div>
+    <div class="card"><h4>CC5 pays off if…</h4><ul class="list small">
+      <li>You want to turn the <b>dummy photos into a real 3D model</b> (AI 3D Generator + CC Wrap) for exact jaw control.</li>
+      <li>You need tight close-ups where tiny lip movement must read (HD expressions, sticky lips).</li>
+      <li>You plan traditional renders too (RTX Render, 8K skin).</li>
+    </ul></div>
+  </div>
+  <div class="card warn"><p class="small"><b>Do this first either way:</b> update CC4 to <b>4.73</b> through the Reallusion Hub. Older CC4 builds won't connect to AI Studio 1.1.</p></div>
+</section>
+
+<!-- ================= WORKFLOW ================= -->
+<section class="tab" id="tab-workflow">
+  <h2>Plan the production before you spend</h2>
+  <div class="card warn">
+    <p><b>Why credits vanish:</b> each AI take is a lottery ticket. If you're still deciding framing, timing or performance <i>while</i> generating video, you pay full video prices for decisions you could have made free in iClone. Lock decisions from cheapest to most expensive.</p>
+  </div>
+
+  <h3>The test ladder — climb one rung at a time</h3>
+  <div class="ladder card">
+    <div class="rung"><span class="lab">iClone previz</span><div class="bar" style="width:12%;background:#4ade80">0</div></div>
+    <div class="rung"><span class="lab">Still (3D to Image)</span><div class="bar" style="width:20%;background:#4ade80">17</div></div>
+    <div class="rung"><span class="lab">480p draft, 5 s</span><div class="bar" style="width:36%;background:#5eead4">50–70</div></div>
+    <div class="rung"><span class="lab">720p final, 5 s</span><div class="bar" style="width:62%;background:#ffd166">75–150</div></div>
+    <div class="rung"><span class="lab">1080p final, 5 s</span><div class="bar" style="width:100%;background:#ff9a8f">350–450</div></div>
+    <p class="small muted">Only climb when the rung below is approved. A failed 1080p take costs as much as about 20 test stills.</p>
+  </div>
+
+  <h3>The 8 phases</h3>
+  <div id="phases"></div>
+
+  <h3>Golden rules</h3>
+  <div class="card">
+    <ol class="list">
+      <li><b>Lock audio first.</b> Timing drives everything; voice clips cost nothing to edit.</li>
+      <li><b>Short shots.</b> 5 s is the pricing unit. A glitch at second 8 wastes all 10.</li>
+      <li><b>One variable per retry.</b> Change the prompt <i>or</i> the seed <i>or</i> the reference — never all three.</li>
+      <li><b>Kill conflicting presets.</b> Don't pick Medium Shot and Close-Up together; open presets to check for hidden lighting text.</li>
+      <li><b>Match actor to stand-in.</b> Pair each AI Actor with the 3D character it was made from, or with a neutral mannequin.</li>
+      <li><b>Build AI Actors once.</b> Reuse them in every shot.</li>
+      <li><b>Lock the camera</b> unless a move earns a laugh. Static shots are more consistent.</li>
+      <li><b>Keep a prompt log.</b> Note prompt, model, resolution, seed and result for each take — reuse winners.</li>
+      <li><b>Upscale only keepers</b> that make the final cut.</li>
+      <li><b>Know your stop point.</b> Set a point budget per shot (e.g. 300) and cut around it if exceeded.</li>
+    </ol>
+  </div>
+
+  <h3>Shot budget planner</h3>
+  <div class="card">
+    <p class="small muted">Each shot climbs the ladder: stills (17 pts each) → 480p drafts (Seedance 2.5 Draft 3D, 70 / 5 s) → final model. Saved on this device.</p>
+    <div id="planRows"></div>
+    <button class="btn" id="planAdd">+ Add shot</button>
+    <button class="btn alt" id="planVent">Load vent sketch template</button>
+    <button class="btn alt" id="planCopy">Copy shot list</button>
+    <button class="btn red" id="planClear">Clear</button>
+    <div class="totals">
+      <div class="t">Screen time<b id="pSec">0 s</b></div>
+      <div class="t">Planned points<b id="pPts">0</b></div>
+      <div class="t">Planned cost<b id="pUsd">$0</b></div>
+    </div>
+    <div id="planCompare"></div>
+  </div>
+</section>
+
+<!-- ================= VENT ================= -->
+<section class="tab" id="tab-vent">
+  <h2>The Vent Act playbook</h2>
+  <p class="muted">Two characters, one shot, hands hidden, a dummy that talks and a ventriloquist who's "not" talking.</p>
+
+  <div class="card">
+    <label class="f">Ventriloquist's trigger name</label>
+    <input type="text" id="nmHuman" value="Vic">
+    <label class="f">Dummy's trigger name</label>
+    <input type="text" id="nmDummy" value="Woody">
+    <p class="small muted">Use the exact trigger names you give the AI Actors in AI Studio. Everything below updates.</p>
+  </div>
+
+  <h3>Staging diagram</h3>
+  <div class="stage card" id="stageSvg"></div>
+
+  <h3>Step by step</h3>
+  <div id="ventSteps"></div>
+
+  <h3>The "not talking" mouth trick</h3>
+  <div class="grid two">
+    <div class="card hl"><h4>When the DUMMY speaks</h4><ul class="list small">
+      <li><b><span class="nD">Dummy</span>:</b> jaw drops and snaps shut on each syllable (puppet jaw, not human lips). Eyes may slide toward the partner.</li>
+      <li><b><span class="nH">Vic</span>:</b> fixed, tight smile; teeth slightly apart; lips barely tremble <b>in sync</b> with the dummy's line.</li>
+      <li><b>In iClone:</b> apply the dummy's clip with AccuLips to the dummy at full strength. Apply the <i>same clip</i> to the ventriloquist, then turn its lip / jaw strength way down (start ~15%) and layer a held tight-smile expression.</li>
+    </ul></div>
+    <div class="card"><h4>When the VENTRILOQUIST speaks</h4><ul class="list small">
+      <li><b><span class="nH">Vic</span>:</b> normal, full lip-sync.</li>
+      <li><b><span class="nD">Dummy</span>:</b> jaw <b>stays shut</b>. It reacts with head and eyes only — this is where the comedy lives.</li>
+      <li><b>In iClone:</b> no lip track on the dummy for these lines; keyframe a head turn, side-eye or slow blink instead.</li>
+    </ul></div>
+  </div>
+  <div class="card warn small"><p><b>AI gotcha:</b> video models love to make <i>both</i> faces talk. Name only one speaker per shot, describe the other as silent, and keep each shot to one line. If the subtle 15% lip tremble gets lost in the AI render, push it to 25–30% in iClone and try a closer framing.</p></div>
+
+  <h3>Hiding hands</h3>
+  <div class="card">
+    <ul class="list small">
+      <li><b>Frame chest-up.</b> Set the iClone camera so both characters are cut off at mid-chest — hands never enter frame.</li>
+      <li><b>Operating hand:</b> the ventriloquist's arm goes behind the dummy's back (that's realistic). Put the dummy on his knee or forearm.</li>
+      <li><b>Free hand:</b> rest it on his own knee, below the frame line.</li>
+      <li><b>Dummy's hands:</b> resting in its lap, below frame.</li>
+      <li><b>In the prompt:</b> say "hands out of frame" and "static camera". Avoid gestures like pointing or waving.</li>
+      <li><b>Avoid wide shots</b> except one establishing shot. Wides show hands and cost the same.</li>
+    </ul>
+  </div>
+
+  <h3>Comedic reaction library</h3>
+  <div class="grid two">
+    <div class="card"><h4>Dummy reactions</h4><div id="reactD"></div></div>
+    <div class="card"><h4>Ventriloquist reactions</h4><div id="reactH"></div></div>
+  </div>
+  <p class="small muted">Timing tip: leave a 0.5–1 s silent beat after every punchline in your audio edit. That gap is where the reaction lands — plan it in iClone before you generate.</p>
+
+  <h3>Prompt builder</h3>
+  <div class="card">
+    <div class="row">
+      <div><label class="f">Shot</label><select id="pbShot"></select></div>
+      <div><label class="f">Who speaks</label><select id="pbSpeaker">
+        <option value="D">Dummy speaks</option>
+        <option value="H">Ventriloquist speaks</option>
+        <option value="N">Nobody (reaction beat)</option>
+      </select></div>
+    </div>
+    <div class="row">
+      <div><label class="f">Dummy does</label><select id="pbReactD"></select></div>
+      <div><label class="f">Ventriloquist does</label><select id="pbReactH"></select></div>
+    </div>
+    <div class="row">
+      <div><label class="f">Setting</label><select id="pbSet">
+        <option>on a small comedy-club stage with a brick wall and a warm spotlight</option>
+        <option>on a retro TV talk-show set with a desk and a city-skyline backdrop</option>
+        <option>in a cozy living room at night, lamp light</option>
+        <option>on a county-fair stage with string lights</option>
+      </select></div>
+      <div><label class="f">Style</label><select id="pbStyle">
+        <option>cinematic photoreal</option>
+        <option>stylized 3D animated feature</option>
+        <option>vintage 1960s TV broadcast</option>
+      </select></div>
+    </div>
+    <label class="f">Line (optional — what is said)</label>
+    <input type="text" id="pbLine" placeholder="e.g. I'm not saying you're cheap...">
+    <div class="out" id="pbOut"></div>
+    <button class="btn" id="pbCopy">Copy prompt</button>
+    <p class="small muted" id="pbTip"></p>
+  </div>
+</section>
+
+<!-- ================= SOURCES ================= -->
+<section class="tab" id="tab-sources">
+  <h2>Sources &amp; further learning</h2>
+  <p class="muted small">Facts in this app were checked on Dec 3, 2026. Reallusion updates models and prices often — re-check the plans page before a big production.</p>
+  <div id="srcList"></div>
+  <div class="card warn small"><p>AI Studio Sidekick is an unofficial study guide made by Cibola Studios. It isn't affiliated with or endorsed by Reallusion. Product names belong to their owners.</p></div>
+</section>
+
+</main>
+<footer>AI Studio Sidekick <span id="footVer">v1.0.1</span> · Unofficial guide · Prices checked Dec 3, 2026</footer>
+<div class="toast" id="toast">Copied</div>
+
+<script>
+(function () {
+  'use strict';
+  var APP_VERSION = '1.0.1';
+
+  /* ---------- storage (safe) ---------- */
+  var store = {
+    get: function (k, d) {
+      try { var v = window.localStorage.getItem('ssk_' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; }
+    },
+    set: function (k, v) {
+      try { window.localStorage.setItem('ssk_' + k, JSON.stringify(v)); } catch (e) {}
+    }
+  };
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function fmt(n) { return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function usd(pts) { return '$' + (pts / 100).toFixed(2); }
+  function costClass(p) { return p <= 25 ? 'c1' : (p <= 75 ? 'c2' : (p <= 150 ? 'c3' : 'c4')); }
+  function toast(msg) {
+    var t = $('toast'); t.textContent = msg || 'Copied'; t.style.display = 'block';
+    setTimeout(function () { t.style.display = 'none'; }, 1400);
+  }
+  function copyText(txt) {
+    function fallback() {
+      var ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      try { document.execCommand('copy'); toast('Copied'); } catch (e) { toast('Copy failed'); }
+      document.body.removeChild(ta);
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(function () { toast('Copied'); }, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+  }
+
+  /* ---------- tabs ---------- */
+  var tabBtns = $('tabs').getElementsByTagName('button');
+  function showTab(name) {
+    var i;
+    for (i = 0; i < tabBtns.length; i++) {
+      tabBtns[i].className = tabBtns[i].getAttribute('data-tab') === name ? 'on' : '';
+    }
+    var secs = document.querySelectorAll('section.tab');
+    for (i = 0; i < secs.length; i++) {
+      secs[i].className = secs[i].id === 'tab-' + name ? 'tab on' : 'tab';
+    }
+    store.set('tab', name);
+    window.scrollTo(0, 0);
+  }
+  for (var ti = 0; ti < tabBtns.length; ti++) {
+    tabBtns[ti].addEventListener('click', function () { showTab(this.getAttribute('data-tab')); });
+  }
+
+  /* ---------- checklists ---------- */
+  function checklist(el, key, items) {
+    var state = store.get('chk_' + key, {});
+    var html = '';
+    for (var i = 0; i < items.length; i++) {
+      html += '<div class="check' + (state[i] ? ' done' : '') + '" data-i="' + i + '"><span class="box">' + (state[i] ? '&#10003;' : '') + '</span><span class="t">' + items[i] + '</span></div>';
+    }
+    el.innerHTML = html;
+    var rows = el.querySelectorAll('.check');
+    for (var j = 0; j < rows.length; j++) {
+      rows[j].addEventListener('click', function () {
+        var idx = this.getAttribute('data-i');
+        state[idx] = !state[idx];
+        store.set('chk_' + key, state);
+        this.className = 'check' + (state[idx] ? ' done' : '');
+        this.firstChild.innerHTML = state[idx] ? '&#10003;' : '';
+      });
+    }
+  }
+
+  checklist($('setupChecklist'), 'setup', [
+    'Update <b>iClone to 8.75</b> or newer in the Reallusion Hub.',
+    'Update <b>Character Creator 4 to 4.73</b> (or install CC 5.13+).',
+    'Install <b>AI Studio 1.1</b>; it updates itself each launch.',
+    'Check your <b>AI Points balance</b> and plan; note the commercial-use terms.',
+    'Gather your character photos: front, 3/4, profile, plus a dummy shot with the <b>jaw open</b>.',
+    'Trim your voice clips into <b>one file per line</b>, named in order (01_dummy.wav, 02_vic.wav…).',
+    'Create one <b>AI Actor per character</b> and write down each trigger name.',
+    'Make one <b>3D to Image</b> test still of the two-shot before any video.'
+  ]);
+
+  var GLOSS = [
+    ['AI Points', 'The single currency for all Reallusion cloud AI: AI Studio, Video Mocap, Headshot 3, AI mesh. 100 points = $1.'],
+    ['AI Actor (iModel)', 'A saved character identity — a character sheet of angles and expressions — that keeps a face consistent across shots. Built from a CC/iClone character or from your own photos.'],
+    ['Basic vs Advanced Actor mode', 'Basic (new in 1.1) builds a character sheet from a few reference images. Advanced gives more control and more images per sheet.'],
+    ['Trigger name', 'The name you use in a prompt to call a specific AI Actor, e.g. "Woody turns his head". Keep it short and unique.'],
+    ['3D to Image', 'AI Studio captures your iClone/CC viewport and paints it with an AI Actor and style. The cheapest way to test a shot.'],
+    ['3D to Video', 'Your animated 3D scene guides camera and character motion while the AI paints the final look.'],
+    ['Start frame', 'An image the video begins from. Great when a still is already approved.'],
+    ['Reference-only', 'Video generated from actor sheets, images and voice without a start frame.'],
+    ['Draft mode (Seedance 2.5)', 'Cheap 480p preview takes; the page says a chosen draft can be upscaled to 1080p within 7 days.'],
+    ['Smart Shot Templates', 'Multi-shot framing and camera presets with built-in continuity.'],
+    ['Edit Mode', 'Revise an existing shot while keeping continuity, instead of regenerating it from scratch.'],
+    ['Depth / Canny guidance', 'How some 3D-to-Video models read your scene: Depth = volumes and distance, Canny = outlines.'],
+    ['AccuLips', 'iClone\'s built-in lip-sync from audio. Runs locally — no points.'],
+    ['Voice Performer', 'iClone\'s new audio-to-face acting tool (NVIDIA Audio2Face based) with emotions. 30 points per apply.'],
+    ['InfiniteTalk', 'AI Studio\'s talking-avatar model: animates 1 or 2 people in a still with dialogue. 35 points per 5 s at 720p.']
+  ];
+  (function () {
+    var h = '';
+    for (var i = 0; i < GLOSS.length; i++) {
+      h += '<details><summary>' + esc(GLOSS[i][0]) + '</summary><div class="small">' + esc(GLOSS[i][1]) + '</div></details>';
+    }
+    $('glossary').innerHTML = h;
+  })();
+
+  /* ---------- models ---------- */
+  // rows: [id, mode, res/variant, points, unit]  unit: 5s | img | gen | apply | mesh
+  var MODELS = [
+    { id: 'sd20', name: 'Seedance 2.0', by: 'ByteDance', g: ['video', '3d'], tag: 'Identity champ',
+      rows: [['sd20c7', 'Video Create', '720p', 125, '5s'], ['sd20c10', 'Video Create', '1080p', 275, '5s'], ['sd20c4k', 'Video Create', '4K', 600, '5s'],
+             ['sd20d7', '3D to Video', '720p', 150, '5s'], ['sd20d10', '3D to Video', '1080p', 350, '5s'], ['sd20d4k', '3D to Video', '4K', 700, '5s']],
+      best: 'Multi-actor shots where faces must stay on-model. Takes up to 10 references (images, videos, voices). AI Studio\'s headline model.',
+      watch: 'Expensive above 720p. Extra reference VIDEO adds 10–120 pts per second. Edit mode costs the same as Create.' },
+    { id: 'sd20m', name: 'Seedance 2.0 mini', by: 'ByteDance', g: ['video', '3d'], tag: 'Budget Seedance',
+      rows: [['sd20m', 'Create / Edit / 3D to Video', '720p', 60, '5s']],
+      best: 'Blocking and composition tests that still behave like Seedance.',
+      watch: 'Lower fidelity — judge timing and framing, not faces.' },
+    { id: 'sd25', name: 'Seedance 2.5', by: 'ByteDance', g: ['video', '3d'], tag: 'Newest Seedance',
+      rows: [['sd25c4', 'Video Create', '480p', 75, '5s'], ['sd25c7', 'Video Create', '720p', 150, '5s'], ['sd25c10', 'Video Create', '1080p', 375, '5s'], ['sd25c4k', 'Video Create', '4K', 550, '5s'],
+             ['sd25d4', '3D to Video', '480p', 70, '5s'], ['sd25d7', '3D to Video', '720p', 200, '5s'], ['sd25d10', '3D to Video', '1080p', 450, '5s'], ['sd25d4k', '3D to Video', '4K', 750, '5s']],
+      best: 'Hero shots when 2.0 struggles with motion or longer continuous action.',
+      watch: '3D to Video at 720p (200) costs more than Seedance 2.0 (150). Test which one handles your dummy better before committing.' },
+    { id: 'sd25f', name: 'Seedance 2.5 Flash', by: 'ByteDance', g: ['video', '3d'], tag: 'Best value',
+      rows: [['sd25fc4', 'Video Create', '480p', 50, '5s'], ['sd25fc7', 'Video Create', '720p', 100, '5s'], ['sd25fd4', '3D to Video', '480p', 50, '5s'], ['sd25fd7', '3D to Video', '720p', 75, '5s']],
+      best: 'Cheapest 3D-guided Seedance. 720p 3D to Video at 75 is the sweet spot for reaction shots and rehearsals.',
+      watch: 'Speed-tuned — check faces closely before using as a final.' },
+    { id: 'sd25dr', name: 'Seedance 2.5 Draft mode', by: 'ByteDance', g: ['video', '3d'], tag: 'Rehearsal',
+      rows: [['sd25drc', 'Video Create', '480p', 75, '5s'], ['sd25drd', '3D to Video', '480p', 70, '5s']],
+      best: 'Preview takes before paying for the final. The AI Studio page says drafts can be upscaled to 1080p within 7 days.',
+      watch: 'Flash 480p is cheaper (50) — use Draft when you want the upscale-later path.' },
+    { id: 'kling', name: 'Kling 3.0 Pro', by: 'Kuaishou', g: ['video'], tag: 'Realism',
+      rows: [['klna', 'Video Create (no audio)', '1080p / 1440p', 65, '5s'], ['klau', 'Video Create (with audio)', '1080p / 1440p', 100, '5s']],
+      best: 'High-res realistic clips at a fair price; strong multi-shot framing.',
+      watch: 'Listed under Video Create only (no 3D to Video in the price list). Skip "with audio" if you\'ll use your own clips.' },
+    { id: 'veo', name: 'Veo 3.1 Standard', by: 'Google', g: ['video'], tag: 'Native sound',
+      rows: [['veona', 'Video Create (no audio)', '720p / 1080p', 110, '5s'], ['veona4k', 'Video Create (no audio)', '4K', 220, '5s'], ['veoau', 'Video Create (with audio)', '720p / 1080p', 220, '5s'], ['veoau4k', 'Video Create (with audio)', '4K', 330, '5s']],
+      best: 'Cinematic shots where the model invents dialogue and sound with the picture.',
+      watch: 'You already have voice clips — paying double for generated audio is usually wasted.' },
+    { id: 'mmx', name: 'MiniMax H3 MAX', by: 'MiniMax', g: ['video', '3d'], tag: 'Cheap 1080p',
+      rows: [['mmxc4', 'Video Create', '480p', 40, '5s'], ['mmxc7', 'Video Create', '720p', 75, '5s'], ['mmxc10', 'Video Create', '1080p', 100, '5s'], ['mmxd4', '3D to Video', '480p', 80, '5s'], ['mmxd7', '3D to Video', '720p', 150, '5s'], ['mmxd10', '3D to Video', '1080p', 200, '5s']],
+      best: 'Cheapest native 1080p Video Create; a good B-roll or establishing option.',
+      watch: 'Its 3D to Video costs double its Create price.' },
+    { id: 'ltx', name: 'LTX 2 / 2.3', by: 'Lightricks', g: ['video', '3d'], tag: 'Cheapest',
+      rows: [['ltxc', 'Video Create (with audio)', '1080p', 25, '5s'], ['ltxcan', '3D to Video — Canny (outlines)', '1080p', 50, '5s'], ['ltxdep', '3D to Video — Depth (volumes)', '1440p', 50, '5s']],
+      best: 'Dirt-cheap motion and composition checks at high resolution.',
+      watch: 'Weaker identity hold — fine for tests, risky for faces.' },
+    { id: 'wan', name: 'Wan family', by: 'Alibaba', g: ['video', '3d'], tag: 'Control',
+      rows: [['wanfun', '3D to Video — Fun Control', '720p', 50, '5s'], ['wanscail', '3D to Video — Scail', '720p', 125, '5s'], ['wananim', 'Video Edit — Animate V2 (swap character / motion control)', '720p', 50, '5s']],
+      best: 'Fun Control is a cheap, motion-faithful 3D-guided option. Animate V2 can swap a character into existing footage.',
+      watch: '720p ceiling.' },
+    { id: 'itk', name: 'InfiniteTalk', by: 'Talking Avatar', g: ['voice', 'video'], tag: '2-person talk',
+      rows: [['itk', 'Talking Avatar (1 or 2 people)', '720p', 35, '5s']],
+      best: 'Cheapest dialogue shot: animate a still two-shot with your audio.',
+      watch: 'Little control over who reacts how — test that it moves the right mouth.' },
+    { id: 'nbp', name: 'Nano Banana Pro', by: 'Google', g: ['image'], tag: 'Flat price',
+      rows: [['nbp12', 'Image Create / Edit / 3D to Image', '1K–2K', 17, 'img'], ['nbp4k', 'Image Create / Edit', '4K', 34, 'img']],
+      best: '3D to Image costs 17 no matter how many AI Actors — ideal for your two-actor test stills.',
+      watch: '4K doubles the price; you rarely need it for tests.' },
+    { id: 'gpt25', name: 'GPT Image 2.5 Sunburst', by: 'OpenAI', g: ['image'], tag: 'Cheapest image',
+      rows: [['gpt25a0', 'Image Create, no actor', '1K–4K', 11, 'img'], ['gpt25a2', 'Image Create, 2 actors', '1K–4K', 19, 'img'], ['gpt25sw', 'Image Edit — Swap', '1K–4K', 16, 'img'], ['gpt25cu', 'Image Edit — Custom (up to)', '1K–4K', 52, 'img']],
+      best: 'Concept frames, storyboards, posters — cheapest per image.',
+      watch: '+4 points per AI Actor in the image.' },
+    { id: 'gpt20', name: 'GPT Image 2.0', by: 'OpenAI', g: ['image'], tag: '',
+      rows: [['gpt20a0', 'Image Create, no actor', '1K–4K', 12, 'img'], ['gpt20a2', 'Image Create, 2 actors', '1K–4K', 20, 'img'], ['gpt20sw', 'Image Edit — Swap', '1K–4K', 17, 'img']],
+      best: 'Also powers AI Actor creation and AI Mesh Design.',
+      watch: 'Same per-actor surcharge as 2.5.' },
+    { id: 'flux', name: 'Flux2.max', by: 'Black Forest Labs', g: ['image'], tag: 'Pricey w/ actors',
+      rows: [['flx0', 'Image Create / 3D to Image, no actor', '1K–2K', 24, 'img'], ['flx2', 'Image Create / 3D to Image, 2 actors', '1K–2K', 36, 'img'], ['flxsw', 'Image Edit — Swap', '1K–2K', 30, 'img']],
+      best: 'A distinct look and strong prompt adherence.',
+      watch: '+6 per AI Actor: a 2-actor 3D to Image is 36 vs 17 on Nano Banana Pro.' },
+    { id: 'actor', name: 'Create AI Actor', by: 'GPT Image 2.0', g: ['util'], tag: 'Do once',
+      rows: [['actb', 'Basic mode (1–10 images)', '720p', 50, 'img'], ['acta', 'Advanced mode (2–14 images)', '720p', 17, 'img']],
+      best: 'Locks each character\'s identity. Build once, reuse forever.',
+      watch: 'Priced per image in the sheet — decide how many angles you need before generating.' },
+    { id: 'upv', name: 'Upscale', by: 'AI Studio', g: ['util'], tag: 'Keepers only',
+      rows: [['upimg', 'Image upscale (1.1–4×, max 3840)', '—', 10, 'img'], ['upvid', 'Video upscale (1.1–4×, max 3840)', '—', 60, '5s']],
+      best: '720p final (150) + upscale (60) = 210 vs 350 for a native 1080p Seedance 2.0 3D shot.',
+      watch: 'Upscaling can\'t fix a bad take. Only upscale what makes the cut.' },
+    { id: 'tts', name: 'Voice: VoxCPM2 &amp; ElevenLabs v4', by: 'Audio', g: ['voice'], tag: '',
+      rows: [['vox', 'VoxCPM2 TTS incl. voice clone (≤800 chars)', '—', 5, 'gen'], ['el', 'ElevenLabs v4 TTS (1–999 chars, up to)', '—', 12, 'gen'], ['elc', 'ElevenLabs v4 Voice Clone (≤999 chars)', '—', 60, 'gen']],
+      best: 'Scratch dialogue while writing; temp voices before recording.',
+      watch: 'You have real voice clips — usually 0 points needed here.' },
+    { id: 'vp', name: 'Voice Performer (iClone)', by: 'Audio2Face', g: ['voice'], tag: 'New',
+      rows: [['vp', 'Facial animation per apply (≤60 s)', '—', 30, 'apply']],
+      best: 'Expressive, emotion-tagged faces from audio, inside iClone.',
+      watch: 'AccuLips does plain lip-sync for free. Use Voice Performer when you need acting, not just lips.' },
+    { id: 'mocap', name: 'Video Mocap (QuickMagic)', by: 'Motion', g: ['voice', 'util'], tag: '',
+      rows: [['mocap', 'Body motion from video, 1 character, ≤60 s/task', '—', 25, '5s']],
+      best: 'Act out the ventriloquist\'s body on your phone and turn it into iClone motion.',
+      watch: 'One character per task.' },
+    { id: 'mesh', name: 'AI Mesh (3D generation)', by: 'Hunyuan / Tripo', g: ['util'], tag: '3D',
+      rows: [['hy', 'Hunyuan 3.1 Pro — mesh + PBR texture', '—', 90, 'mesh'], ['tripo', 'Tripo 3D H3.1 — mesh + texture', '—', 48, 'mesh'], ['meshd', 'AI Mesh Design (concept image)', '—', 18, 'img']],
+      best: 'Turning dummy photos into a 3D prop/character (then rig with AccuRIG or CC Wrap).',
+      watch: 'A mesh still needs rigging and a jaw bone before it can "talk".' },
+    { id: 'hs', name: 'Headshot 3', by: 'Nano Banana', g: ['util'], tag: '',
+      rows: [['hs2k', 'Head image, 2K front/side', '—', 15, 'img'], ['hs4k', 'Head image, 4K front/side', '—', 30, 'img']],
+      best: 'Building a CC head from a photo of the ventriloquist.',
+      watch: 'Headshot 3 workflows are aimed at newer CC builds; check compatibility with CC4.' }
+  ];
+
+  var ALL = []; var BYID = {};
+  (function () {
+    for (var i = 0; i < MODELS.length; i++) {
+      for (var j = 0; j < MODELS[i].rows.length; j++) {
+        var r = MODELS[i].rows[j];
+        var o = { id: r[0], label: MODELS[i].name.replace('&amp;', '&') + ' · ' + r[1] + (r[2] !== '—' ? ' · ' + r[2] : ''), pts: r[3], unit: r[4] };
+        ALL.push(o); BYID[o.id] = o;
+      }
+    }
+  })();
+
+  var FILTERS = [['all', 'All'], ['video', 'Video'], ['3d', '3D guided'], ['image', 'Image'], ['voice', 'Voice & talking'], ['util', 'Actors, upscale, 3D']];
+  var curFilter = 'all';
+  var unitText = { '5s': '/ 5 s', img: '/ image', gen: '/ gen', apply: '/ apply', mesh: '/ mesh' };
+  function renderModels() {
+    var f = '', i, j;
+    for (i = 0; i < FILTERS.length; i++) {
+      f += '<button data-f="' + FILTERS[i][0] + '" class="' + (curFilter === FILTERS[i][0] ? 'on' : '') + '">' + esc(FILTERS[i][1]) + '</button>';
+    }
+    $('modelFilter').innerHTML = f;
+    var bs = $('modelFilter').getElementsByTagName('button');
+    for (i = 0; i < bs.length; i++) {
+      bs[i].addEventListener('click', function () { curFilter = this.getAttribute('data-f'); renderModels(); });
+    }
+    var h = '';
+    for (i = 0; i < MODELS.length; i++) {
+      var m = MODELS[i];
+      if (curFilter !== 'all' && m.g.indexOf(curFilter) < 0) { continue; }
+      h += '<div class="model"><h4>' + m.name + ' ' + (m.tag ? '<span class="pill v">' + esc(m.tag) + '</span>' : '') + '</h4><div class="small muted">' + esc(m.by) + '</div><div class="rows">';
+      for (j = 0; j < m.rows.length; j++) {
+        var r = m.rows[j];
+        h += '<div class="r"><span>' + esc(r[1]) + (r[2] !== '—' ? ' <span class="muted">' + esc(r[2]) + '</span>' : '') + '</span><span><span class="cost ' + costClass(r[3]) + '">' + r[3] + '</span> <span class="muted small">' + unitText[r[4]] + '</span></span></div>';
+      }
+      h += '</div><p class="small"><b style="color:#4ade80">Best for:</b> ' + esc(m.best) + '</p><p class="small"><b style="color:#ff9a8f">Watch out:</b> ' + esc(m.watch) + '</p></div>';
+    }
+    $('modelList').innerHTML = h;
+  }
+  renderModels();
+
+  /* ---------- credits ---------- */
+  (function () {
+    var items = [
+      ['Test stills (Nano Banana Pro 3D to Image)', 17, 'stills'],
+      ['480p drafts, 5 s (Seedance 2.5 Flash 3D)', 50, 'drafts'],
+      ['720p reaction shots, 5 s (Flash 3D)', 75, 'shots'],
+      ['720p talking two-shots, 5 s (Seedance 2.0 3D)', 150, 'shots'],
+      ['1080p talking two-shots, 5 s (Seedance 2.0 3D)', 350, 'shots']
+    ];
+    var plans = [['Starter', 1100], ['Standard', 3500], ['Pro', 9500]];
+    var h = '<div class="tablewrap"><table><tr><th>With one month of…</th>';
+    var i, j;
+    for (j = 0; j < plans.length; j++) { h += '<th>' + plans[j][0] + '<br><span class="small">' + fmt(plans[j][1]) + '</span></th>'; }
+    h += '</tr>';
+    for (i = 0; i < items.length; i++) {
+      h += '<tr><td>' + esc(items[i][0]) + '</td>';
+      for (j = 0; j < plans.length; j++) { h += '<td><b>' + fmt(Math.floor(plans[j][1] / items[i][1])) + '</b> <span class="muted small">' + items[i][2] + '</span></td>'; }
+      h += '</tr>';
+    }
+    h += '</table></div><p class="small muted">Starter buys about 7 talking 720p Seedance 2.0 shots — about 35 seconds — if every take works first time. They won\'t, so plan rehearsals in iClone.</p>';
+    $('buyChart').innerHTML = h;
+  })();
+
+  (function () {
+    var sel = $('calcOpt'); var h = ''; var i;
+    for (i = 0; i < ALL.length; i++) { h += '<option value="' + ALL[i].id + '">' + esc(ALL[i].label) + ' — ' + ALL[i].pts + ' ' + unitText[ALL[i].unit] + '</option>'; }
+    sel.innerHTML = h;
+    var saved = store.get('calc', { o: 'sd20d7', q: 5, t: 3 });
+    if (BYID[saved.o]) { sel.value = saved.o; }
+    $('calcQty').value = saved.q; $('calcTries').value = saved.t;
+    function calc() {
+      var o = BYID[sel.value]; var q = Math.max(1, parseInt($('calcQty').value, 10) || 1); var t = Math.max(1, parseInt($('calcTries').value, 10) || 1);
+      var units, note;
+      if (o.unit === '5s') {
+        $('calcQtyLab').textContent = 'Seconds of video';
+        units = Math.ceil(q / 5);
+        note = q + ' s is billed as ' + units + ' × 5-second block' + (units > 1 ? 's' : '') + ' (rounded up — assumption; check the in-app estimate).';
+      } else {
+        $('calcQtyLab').textContent = 'How many (' + (o.unit === 'img' ? 'images' : (o.unit === 'mesh' ? 'meshes' : 'generations')) + ')';
+        units = q; note = '';
+      }
+      var pts = o.pts * units * t;
+      $('calcPts').textContent = fmt(pts);
+      $('calcUsd').textContent = usd(pts);
+      $('calcPct').textContent = Math.round(pts / 1100 * 100) + '%';
+      $('calcNote').textContent = note;
+      store.set('calc', { o: sel.value, q: q, t: t });
+    }
+    sel.addEventListener('change', calc); $('calcQty').addEventListener('input', calc); $('calcTries').addEventListener('input', calc);
+    calc();
+  })();
+
+  (function () {
+    var L = [
+      ['Testing at final resolution', 'A 1080p Seedance 2.0 3D take is 350 pts; a test still is 17. Judge look on stills, motion on 480p, then render the final once.'],
+      ['Long clips', 'Billing is per 5 s. A glitch late in a 10 s clip wastes both blocks. Keep shots short and cut on reactions.'],
+      ['Leftover or conflicting presets', 'Reallusion\'s own FAQ: an old preset left on, or contradictory picks (Medium Shot + Close-Up), causes failed takes. Expand presets — some hide lighting text.'],
+      ['Paying for generated audio', 'Kling and Veo "with audio" cost up to 2× more. You have your own voice clips.'],
+      ['Reference-video surcharge', 'Adding a reference VIDEO to Seedance adds 10–120 pts per second on top of the base price.'],
+      ['Per-actor image surcharges', 'Flux adds 6 and GPT Image adds 4 per AI Actor. Nano Banana Pro 3D to Image is a flat 17.'],
+      ['Mismatched actor and stand-in', 'An AI Actor painted onto a very different 3D body (wrong gender, species, size) hallucinates. Use the matching stand-in or a neutral mannequin.'],
+      ['Rebuilding identities', 'Make each AI Actor once with good references and reuse it.'],
+      ['4K for social video', 'If you deliver at 1080p, render 720p and upscale only the keepers.'],
+      ['Crashes mid-job', 'Forum users report losing points to crashes. Save the project before big jobs, avoid queuing many at once, and contact support if a failed job charged you.']
+    ];
+    var h = '';
+    for (var i = 0; i < L.length; i++) { h += '<details><summary>' + (i + 1) + '. ' + esc(L[i][0]) + '</summary><div class="small">' + esc(L[i][1]) + '</div></details>'; }
+    $('leaks').innerHTML = h;
+  })();
+
+  /* ---------- tool matrix ---------- */
+  (function () {
+    var G = [
+      ['Make an AI Actor of a character I built in 3D', 'Character Creator (or iClone) → Create AI Actor from 3D', 'The 3D model gives the AI clean, consistent angles. Pair this actor with the same 3D character later to avoid glitches.'],
+      ['Make an AI Actor from photos (my dummy, my vent guy)', 'AI Studio alone → AI Actor Creator (Basic mode from a few images)', 'No 3D needed. Give it front, 3/4 and profile shots in similar lighting, plus a dummy photo with the jaw open.'],
+      ['Test a costume, look or style on one character', 'Character Creator → 3D to Image', 'One character, no motion: CC is lighter than iClone and stills cost 11–24 pts.'],
+      ['Two characters in the same shot', 'iClone 8 → 3D to Image, then 3D to Video', 'iClone is where multiple characters share a stage, camera and timeline. CC handles one avatar at a time.'],
+      ['Lip-sync my own voice clips', 'iClone 8 → AccuLips (free), then 3D to Video', 'Lips are animated locally with exact strength control, so the AI only has to follow them.'],
+      ['Make one character "secretly" talk (vent trick)', 'iClone 8 → reduced-strength AccuLips + held tight smile', 'Prompts can\'t reliably ask for "15% lip movement". 3D guidance can show it.'],
+      ['Camera move (push-in, orbit, tracking)', 'iClone 8 → camera animation → 3D to Video', 'Absolute camera control comes from the 3D scene; presets are a cheaper fallback.'],
+      ['A quick talking clip from a single still', 'AI Studio alone → Talking Avatar (InfiniteTalk, 35 / 5 s)', 'Fastest and cheapest, but reactions are up to the model.'],
+      ['Storyboard or poster image', 'AI Studio alone → Image Create (GPT Image 2.5, 11–19)', 'No 3D needed when exact posing doesn\'t matter.'],
+      ['Turn dummy photos into a 3D model', 'AI Studio / CC5.2 AI Mesh → rig in CC (AccuRIG; CC Wrap on CC5)', 'Costs 48–102 pts per mesh, and you still need a jaw bone to animate it talking.']
+    ];
+    var h = '';
+    for (var i = 0; i < G.length; i++) { h += '<button data-i="' + i + '">' + esc(G[i][0]) + '</button>'; }
+    $('toolMatrix').innerHTML = h;
+    var bs = $('toolMatrix').getElementsByTagName('button');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].addEventListener('click', function () {
+        for (var k = 0; k < bs.length; k++) { bs[k].className = ''; }
+        this.className = 'on';
+        var g = G[parseInt(this.getAttribute('data-i'), 10)];
+        $('toolAnswer').innerHTML = '<h4>Route</h4><p><b>' + esc(g[1]) + '</b></p><p class="small">' + esc(g[2]) + '</p>';
+      });
+    }
+  })();
+
+  /* ---------- phases ---------- */
+  (function () {
+    var P = [
+      ['0. Define the deliverable', '0 pts', 'Length, aspect ratio (16:9 or 9:16), delivery resolution, number of shots, and a hard point budget. Write it down.'],
+      ['1. Lock script and audio', '0 pts', 'Edit voice clips into final timing first, including silent reaction beats. One file per line. Everything downstream follows this.'],
+      ['2. Shot list and budget', '0 pts', 'Break the scene into 3–10 s shots. Mark each: who speaks, who reacts, framing. Use the planner below. Add 30% contingency.'],
+      ['3. Lock identities', '~50–250 pts once', 'Create one AI Actor per character. Confirm each with a single 3D to Image still before using it in video.'],
+      ['4. Previz in iClone', '0 pts', 'Stage characters, set chest-up cameras, apply AccuLips, keyframe reactions. Play it back until it\'s funny in grey 3D — if it isn\'t funny here, AI won\'t fix it.'],
+      ['5. Image-first approval', '11–17 pts / still', 'One 3D to Image still per camera setup. Fix look, lighting, style and actor matching here.'],
+      ['6. Motion drafts', '50–75 pts / 5 s', '480p 3D to Video drafts. Judge only timing, mouths and reactions. Change one variable per retry.'],
+      ['7. Finals and upscale', '75–200 pts / 5 s', 'Render approved shots at 720p. Edit the cut. Upscale only what survives the edit.'],
+      ['8. Edit and polish', '0 pts', 'Lay your clean voice clips over the picture, trim glitchy frames, cut on reactions, add music and stings.']
+    ];
+    var h = '';
+    for (var i = 0; i < P.length; i++) {
+      h += '<details' + (i === 4 ? ' open' : '') + '><summary>' + esc(P[i][0]) + ' <span class="pill ' + (P[i][1] === '0 pts' ? 't' : 'g') + '">' + esc(P[i][1]) + '</span></summary><div class="small">' + esc(P[i][2]) + '</div></details>';
+    }
+    $('phases').innerHTML = h;
+  })();
+
+  /* ---------- planner ---------- */
+  var STILL = 17, DRAFT = 70;
+  var FINAL_OPTS = [];
+  (function () { for (var i = 0; i < ALL.length; i++) { if (ALL[i].unit === '5s' && ALL[i].id !== 'upvid' && ALL[i].id !== 'mocap') { FINAL_OPTS.push(ALL[i]); } } })();
+  var plan = store.get('plan', []);
+  function ventTemplate() {
+    return [
+      { n: 'Wide: act settles on stage (establishing)', s: 5, st: 2, dr: 1, f: 'sd25fd7', ft: 1, up: false },
+      { n: 'Two-shot: Dummy line 1', s: 5, st: 2, dr: 2, f: 'sd20d7', ft: 2, up: true },
+      { n: 'CU Vent: frozen-smile reaction', s: 5, st: 1, dr: 1, f: 'sd25fd7', ft: 1, up: false },
+      { n: 'Two-shot: Vent line 1 (dummy side-eye)', s: 5, st: 1, dr: 2, f: 'sd20d7', ft: 2, up: true },
+      { n: 'CU Dummy: slow head turn', s: 5, st: 1, dr: 1, f: 'sd25fd7', ft: 1, up: false },
+      { n: 'Two-shot: Dummy punchline', s: 10, st: 1, dr: 2, f: 'sd20d7', ft: 2, up: true },
+      { n: 'Two-shot: double-take beat', s: 5, st: 0, dr: 1, f: 'sd25fd7', ft: 1, up: false },
+      { n: 'Two-shot: Vent comeback', s: 10, st: 0, dr: 2, f: 'sd20d7', ft: 2, up: true },
+      { n: 'CU Dummy: deadpan to camera (button)', s: 5, st: 1, dr: 1, f: 'sd25fd7', ft: 1, up: false }
+    ];
+  }
+  function rowCost(r) {
+    var blocks = Math.ceil(Math.max(1, r.s) / 5);
+    var f = BYID[r.f] || BYID.sd20d7;
+    return r.st * STILL + r.dr * DRAFT * blocks + r.ft * f.pts * blocks + (r.up ? 60 * blocks : 0);
+  }
+  function renderPlan() {
+    var h = '', i, j, tot = 0, sec = 0, blind = 0;
+    for (i = 0; i < plan.length; i++) {
+      var r = plan[i];
+      var opts = '';
+      for (j = 0; j < FINAL_OPTS.length; j++) { opts += '<option value="' + FINAL_OPTS[j].id + '"' + (FINAL_OPTS[j].id === r.f ? ' selected' : '') + '>' + esc(FINAL_OPTS[j].label) + ' (' + FINAL_OPTS[j].pts + ')</option>'; }
+      var c = rowCost(r); tot += c; sec += r.s; blind += 4 * 350 * Math.ceil(Math.max(1, r.s) / 5);
+      h += '<div class="planrow" data-i="' + i + '">' +
+        '<input type="text" data-k="n" value="' + esc(r.n) + '">' +
+        '<div class="row">' +
+        '<div><label class="f">Seconds</label><input type="number" min="1" data-k="s" value="' + r.s + '"></div>' +
+        '<div><label class="f">Stills</label><input type="number" min="0" data-k="st" value="' + r.st + '"></div>' +
+        '<div><label class="f">480p drafts</label><input type="number" min="0" data-k="dr" value="' + r.dr + '"></div>' +
+        '<div><label class="f">Final takes</label><input type="number" min="1" data-k="ft" value="' + r.ft + '"></div>' +
+        '</div>' +
+        '<label class="f">Final model</label><select data-k="f">' + opts + '</select>' +
+        '<div class="row" style="align-items:center;margin-top:8px"><label class="small"><input type="checkbox" data-k="up"' + (r.up ? ' checked' : '') + '> Upscale (+60 / 5 s)</label>' +
+        '<span style="text-align:right"><span class="cost ' + costClass(c / 4) + '">' + fmt(c) + ' pts</span> <button class="btn red" data-del="1" style="padding:6px 10px">Remove</button></span></div>' +
+        '</div>';
+    }
+    if (!plan.length) { h = '<p class="muted small">No shots yet. Add one, or load the vent sketch template.</p>'; }
+    $('planRows').innerHTML = h;
+    $('pSec').textContent = sec + ' s';
+    $('pPts').textContent = fmt(tot);
+    $('pUsd').textContent = usd(tot);
+    if (plan.length) {
+      var maxv = Math.max(tot, blind);
+      $('planCompare').innerHTML = '<h4>Ladder plan vs "just render it at 1080p"</h4>' +
+        '<div class="rung"><span class="lab">Your plan</span><div class="bar" style="width:' + Math.max(8, Math.round(tot / maxv * 100)) + '%;background:#2dd4bf">' + fmt(tot) + '</div></div>' +
+        '<div class="rung"><span class="lab">Blind 1080p ×4</span><div class="bar" style="width:' + Math.max(8, Math.round(blind / maxv * 100)) + '%;background:#ff9a8f">' + fmt(blind) + '</div></div>' +
+        '<p class="small muted">"Blind" = Seedance 2.0 3D to Video at 1080p, 4 tries per shot, no stills or drafts. That\'s what figuring things out by generating costs.</p>';
+    } else { $('planCompare').innerHTML = ''; }
+    bindPlan();
+  }
+  function bindPlan() {
+    var rows = $('planRows').querySelectorAll('.planrow');
+    for (var i = 0; i < rows.length; i++) {
+      (function (row) {
+        var idx = parseInt(row.getAttribute('data-i'), 10);
+        var inputs = row.querySelectorAll('[data-k]');
+        for (var j = 0; j < inputs.length; j++) {
+          inputs[j].addEventListener('change', function () {
+            var k = this.getAttribute('data-k');
+            if (k === 'up') { plan[idx].up = this.checked; }
+            else if (k === 'n' || k === 'f') { plan[idx][k] = this.value; }
+            else { plan[idx][k] = Math.max(k === 's' || k === 'ft' ? 1 : 0, parseInt(this.value, 10) || 0); }
+            store.set('plan', plan); renderPlan();
+          });
+        }
+        row.querySelector('[data-del]').addEventListener('click', function () { plan.splice(idx, 1); store.set('plan', plan); renderPlan(); });
+      })(rows[i]);
+    }
+  }
+  $('planAdd').addEventListener('click', function () { plan.push({ n: 'Shot ' + (plan.length + 1), s: 5, st: 1, dr: 2, f: 'sd25fd7', ft: 1, up: false }); store.set('plan', plan); renderPlan(); });
+  $('planVent').addEventListener('click', function () { plan = ventTemplate(); store.set('plan', plan); renderPlan(); });
+  $('planClear').addEventListener('click', function () { plan = []; store.set('plan', plan); renderPlan(); });
+  $('planCopy').addEventListener('click', function () {
+    var t = 'SHOT LIST — AI Studio Sidekick\n', tot = 0;
+    for (var i = 0; i < plan.length; i++) {
+      var r = plan[i]; var c = rowCost(r); tot += c;
+      t += (i + 1) + '. ' + r.n + ' | ' + r.s + 's | stills ' + r.st + ', drafts ' + r.dr + ', finals ' + r.ft + ' on ' + (BYID[r.f] ? BYID[r.f].label : r.f) + (r.up ? ' + upscale' : '') + ' | ' + c + ' pts\n';
+    }
+    t += 'TOTAL: ' + tot + ' pts (' + usd(tot) + ')';
+    copyText(t);
+  });
+  renderPlan();
+
+  /* ---------- vent ---------- */
+  var names = store.get('names', { h: 'Vic', d: 'Woody' });
+  $('nmHuman').value = names.h; $('nmDummy').value = names.d;
+  function nH() { return $('nmHuman').value.replace(/^\s+|\s+$/g, '') || 'Vic'; }
+  function nD() { return $('nmDummy').value.replace(/^\s+|\s+$/g, '') || 'Woody'; }
+
+  var REACT_D = [
+    ['jaw', 'jaw flapping in time with the words, wooden eyes sliding toward', 'Talks (jaw flaps)'],
+    ['still', 'jaw shut, perfectly still, staring blankly ahead', 'Frozen stare'],
+    ['side', 'jaw shut, painted eyes slowly sliding sideways to give a suspicious side-eye to', 'Side-eye'],
+    ['turn', 'jaw shut, head slowly rotating to stare at', 'Slow head turn'],
+    ['double', 'jaw shut, head snapping toward and away and back again in a double-take at', 'Double-take'],
+    ['gape', 'jaw dropping open in shock and staying open while looking at', 'Shocked jaw drop'],
+    ['camera', 'jaw shut, head turning to stare deadpan straight into the camera', 'Deadpan to camera'],
+    ['tilt', 'jaw shut, head tilting with raised painted eyebrows at', 'Head tilt, brows up'],
+    ['shake', 'jaw shut, head shaking slowly side to side in disapproval of', 'Disapproving head shake'],
+    ['lean', 'jaw shut, leaning back away from', 'Leans away']
+  ];
+  var REACT_H = [
+    ['vent', 'holding a fixed tight-lipped smile, teeth slightly apart, lips barely trembling as if secretly voicing the words', 'Secretly voicing (vent smile)'],
+    ['talk', 'speaking naturally with full lip movement while looking at', 'Talks normally'],
+    ['frozen', 'smile frozen in place, eyes darting nervously toward the audience', 'Frozen smile, nervous eyes'],
+    ['glare', 'slowly turning to glare down at', 'Glares at partner'],
+    ['laugh', 'forcing an awkward laugh, shoulders bouncing slightly', 'Forced laugh'],
+    ['eyeroll', 'sighing and rolling his eyes', 'Eye-roll sigh'],
+    ['bite', 'pressing his lips together, trying not to laugh', 'Trying not to laugh'],
+    ['blink', 'giving a slow blink of disbelief at', 'Slow disbelief blink'],
+    ['wide', 'eyes widening in alarm, eyebrows shooting up', 'Wide-eyed alarm'],
+    ['away', 'leaning slightly away with an embarrassed grin', 'Embarrassed lean-away']
+  ];
+  var SHOTS = [
+    ['two', 'Medium two-shot, framed from mid-chest up, both faces clearly visible, hands out of frame, static locked-off camera', 'Two-shot (chest-up)'],
+    ['cuD', 'Close-up on the dummy\'s face with the ventriloquist\'s shoulder soft in the background, static camera', 'Close-up: dummy'],
+    ['cuH', 'Close-up on the ventriloquist\'s face with the dummy\'s head soft at the frame edge, static camera', 'Close-up: ventriloquist'],
+    ['push', 'Medium two-shot, chest-up, hands out of frame, very slow push-in toward both faces', 'Two-shot with slow push-in'],
+    ['wide', 'Wide establishing shot of the act on stage, seated, framed from the waist up so hands stay hidden, static camera', 'Wide establishing (waist-up)']
+  ];
+  function opts(list, sel) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) { h += '<option value="' + list[i][0] + '"' + (list[i][0] === sel ? ' selected' : '') + '>' + esc(list[i][2]) + '</option>'; }
+    return h;
+  }
+  function find(list, id) { for (var i = 0; i < list.length; i++) { if (list[i][0] === id) { return list[i]; } } return list[0]; }
+
+  var pb = store.get('pb', { shot: 'two', sp: 'D', rd: 'jaw', rh: 'vent', set: 0, sty: 0, line: '' });
+  $('pbShot').innerHTML = opts(SHOTS, pb.shot);
+  $('pbReactD').innerHTML = opts(REACT_D, pb.rd);
+  $('pbReactH').innerHTML = opts(REACT_H, pb.rh);
+  $('pbSpeaker').value = pb.sp;
+  $('pbSet').selectedIndex = pb.set; $('pbStyle').selectedIndex = pb.sty;
+  $('pbLine').value = pb.line;
+
+  function syncSpeaker(changed) {
+    var sp = $('pbSpeaker').value;
+    if (changed === 'sp') {
+      if (sp === 'D') { $('pbReactD').value = 'jaw'; $('pbReactH').value = 'vent'; }
+      else if (sp === 'H') { if ($('pbReactD').value === 'jaw') { $('pbReactD').value = 'side'; } $('pbReactH').value = 'talk'; }
+      else { if ($('pbReactD').value === 'jaw') { $('pbReactD').value = 'turn'; } if ($('pbReactH').value === 'talk' || $('pbReactH').value === 'vent') { $('pbReactH').value = 'frozen'; } }
+    }
+  }
+  function buildPrompt() {
+    var H = nH(), D = nD();
+    var sp = $('pbSpeaker').value;
+    var shot = find(SHOTS, $('pbShot').value);
+    var rd = find(REACT_D, $('pbReactD').value);
+    var rh = find(REACT_H, $('pbReactH').value);
+    var line = $('pbLine').value.replace(/^\s+|\s+$/g, '');
+    var p = shot[1] + '. ';
+    p += D + ', a wooden ventriloquist dummy with a rigid painted face and a hinged puppet jaw, sits on ' + H + '\'s knee ' + $('pbSet').value + '. ';
+    var dAct = rd[1];
+    if (/(toward|at|of|from)$/.test(dAct)) { dAct += ' ' + H; }
+    var hAct = rh[1];
+    if (/(toward|at|of)$/.test(hAct)) { hAct += ' ' + D; }
+    if (sp === 'D') {
+      p += D + ' is the only one speaking' + (line ? ' and says: "' + line + '"' : '') + ' — ' + dAct + '. ';
+      p += H + ' is not speaking, ' + hAct + '. ';
+    } else if (sp === 'H') {
+      p += H + ' is the only one speaking' + (line ? ' and says: "' + line + '"' : '') + ' — ' + hAct + '. ';
+      p += D + ' is silent, ' + dAct + '. ';
+    } else {
+      p += 'Silent comedic reaction beat, no one speaks. ' + D + ': ' + dAct + '. ' + H + ': ' + hAct + '. ';
+    }
+    p += 'Both hands of both characters stay out of frame. Style: ' + $('pbStyle').value + '.';
+    var avoid = 'Avoid: visible hands or fingers, the dummy\'s lips stretching like human lips, ' + (sp === 'D' ? H + ' opening his mouth wide, ' : '') + (sp === 'H' ? D + '\'s jaw moving, ' : '') + 'camera shake, extra characters.';
+    $('pbOut').textContent = p + '\n\n' + avoid;
+    var tip;
+    if (sp === 'N' && shot[0] !== 'two' && shot[0] !== 'push') { tip = 'Reaction close-up: Seedance 2.5 Flash 3D to Video 720p (75 / 5 s) is plenty.'; }
+    else if (sp === 'N') { tip = 'Silent two-shot beat: Seedance 2.5 Flash 3D 720p (75 / 5 s). Draft it first at 480p (50).'; }
+    else { tip = 'Talking shot: test with a Nano Banana Pro 3D to Image still (17), draft at 480p (50–70), then final on Seedance 2.0 3D to Video 720p (150 / 5 s). Attach this line\'s voice clip as the voice reference.'; }
+    $('pbTip').textContent = tip;
+    store.set('pb', { shot: $('pbShot').value, sp: sp, rd: $('pbReactD').value, rh: $('pbReactH').value, set: $('pbSet').selectedIndex, sty: $('pbStyle').selectedIndex, line: $('pbLine').value });
+  }
+  var pbIds = ['pbShot', 'pbReactD', 'pbReactH', 'pbSet', 'pbStyle'];
+  for (var pi = 0; pi < pbIds.length; pi++) { $(pbIds[pi]).addEventListener('change', buildPrompt); }
+  $('pbSpeaker').addEventListener('change', function () { syncSpeaker('sp'); buildPrompt(); });
+  $('pbLine').addEventListener('input', buildPrompt);
+  $('pbCopy').addEventListener('click', function () { copyText($('pbOut').textContent); });
+
+  function reactList(el, list, who) {
+    var h = '';
+    for (var i = 0; i < list.length; i++) {
+      h += '<div class="check" style="cursor:default"><span class="pill ' + (who === 'D' ? 'g' : 't') + '">' + (i + 1) + '</span><span class="small"><b>' + esc(list[i][2]) + '</b> — ' + esc(list[i][1].replace(/ (toward|at|of|from)$/, '')) + '</span></div>';
+    }
+    el.innerHTML = h;
+  }
+  reactList($('reactD'), REACT_D, 'D');
+  reactList($('reactH'), REACT_H, 'H');
+
+  function stageSvg() {
+    var H = esc(nH()), D = esc(nD());
+    return '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staging diagram">' +
+      '<rect x="0" y="0" width="640" height="330" fill="#0f1530"/>' +
+      '<rect x="150" y="20" width="340" height="190" rx="8" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 6"/>' +
+      '<text x="160" y="40" fill="#ffd166" font-size="14" font-weight="700">CAMERA FRAME (chest-up)</text>' +
+      '<line x1="150" y1="210" x2="490" y2="210" stroke="#ff7a6b" stroke-width="2"/>' +
+      '<text x="496" y="214" fill="#ff9a8f" font-size="12" font-weight="700">frame line</text>' +
+      '<circle cx="380" cy="95" r="36" fill="#2dd4bf"/>' +
+      '<rect x="335" y="135" width="90" height="140" rx="30" fill="#2dd4bf"/>' +
+      '<text x="380" y="100" text-anchor="middle" fill="#06201d" font-size="14" font-weight="800">' + H + '</text>' +
+      '<circle cx="265" cy="140" r="27" fill="#a78bfa"/>' +
+      '<rect x="240" y="168" width="50" height="70" rx="16" fill="#a78bfa"/>' +
+      '<rect x="252" y="150" width="26" height="9" rx="3" fill="#160f33"/>' +
+      '<text x="265" y="125" text-anchor="middle" fill="#160f33" font-size="11" font-weight="800">' + D + '</text>' +
+      '<path d="M340 190 C 315 205, 300 205, 292 200" fill="none" stroke="#06201d" stroke-width="7" stroke-linecap="round"/>' +
+      '<text x="20" y="250" fill="#e8ecff" font-size="12.5">Operating hand: behind the dummy\'s back</text>' +
+      '<text x="20" y="270" fill="#e8ecff" font-size="12.5">Free hands + dummy hands: below the frame line</text>' +
+      '<text x="20" y="290" fill="#e8ecff" font-size="12.5">Dummy sits on his knee, heads at similar height</text>' +
+      '<text x="20" y="310" fill="#9aa4d6" font-size="12">Jaw slot (dark bar) = puppet mouth, not human lips</text>' +
+      '</svg>';
+  }
+
+  function ventSteps() {
+    var H = esc(nH()), D = esc(nD());
+    var S = [
+      ['1. Build the two AI Actors', 'AI Studio → AI Actor Creator. For <b>' + H + '</b>: front, 3/4 and profile photos, neutral expression, even light. For <b>' + D + '</b>: the same angles plus one shot with the <b>jaw dropped open</b> so the model learns it\'s a hinge, not lips. Name the triggers "' + H + '" and "' + D + '". Check each with one cheap test image.'],
+      ['2. Make 3D stand-ins in CC4', 'Pick a CC character close to ' + H + '\'s build. For ' + D + ', use a small stylized CC character (child proportions) or a neutral mannequin. Reallusion\'s FAQ warns that a mismatched stand-in causes glitches, so keep the size and shape close.'],
+      ['3. Stage it in iClone 8', D + ' sits on ' + H + '\'s knee, heads near the same height, angled slightly toward each other. ' + H + '\'s operating arm goes behind ' + D + '\'s back. Camera: chest-up two-shot, locked off. Add a second camera for close-ups.'],
+      ['4. Lay in the audio', 'Import your clips on the timeline in order with reaction gaps. Each line goes on the character who "says" it — plus ' + D + '\'s lines also go on ' + H + ' at low strength (the vent trick).'],
+      ['5. Lip-sync with AccuLips (free)', D + ': full strength on its lines (in the AI pass, the prompt and jaw-open reference turn it into a puppet jaw). ' + H + ': full on his own lines, about 15% plus a held tight smile on ' + D + '\'s lines.'],
+      ['6. Keyframe the comedy', 'On every punchline gap, add a reaction from the library below: head turns, side-eyes, double-takes. Play it back in grey 3D. Is it funny yet? Fix it here — it\'s free.'],
+      ['7. Test stills (≈17 pts each)', 'From each camera, run 3D to Image with Nano Banana Pro and both AI Actors. Approve look, light and likeness before any video.'],
+      ['8. Drafts, then finals', 'Per shot: 480p 3D to Video draft (50–70) → fix one thing → 720p final (75–150). Attach that line\'s voice clip as the voice reference. Upscale only keepers.'],
+      ['9. Cheap alternative to test early', 'Make one approved still of the two-shot and try InfiniteTalk (35 / 5 s) with a single line. If it animates the right mouth, it\'s a bargain for simple talking beats.']
+    ];
+    var h = '';
+    for (var i = 0; i < S.length; i++) { h += '<details' + (i === 0 ? ' open' : '') + '><summary>' + S[i][0] + '</summary><div class="small">' + S[i][1] + '</div></details>'; }
+    return h;
+  }
+
+  function refreshNames() {
+    store.set('names', { h: nH(), d: nD() });
+    $('stageSvg').innerHTML = stageSvg();
+    $('ventSteps').innerHTML = ventSteps();
+    var i, a = document.querySelectorAll('.nH'), b = document.querySelectorAll('.nD');
+    for (i = 0; i < a.length; i++) { a[i].textContent = nH(); }
+    for (i = 0; i < b.length; i++) { b[i].textContent = nD(); }
+    buildPrompt();
+  }
+  $('nmHuman').addEventListener('input', refreshNames);
+  $('nmDummy').addEventListener('input', refreshNames);
+  refreshNames();
+
+  /* ---------- sources ---------- */
+  (function () {
+    var S = [
+      ['AI Studio product page', 'https://ai.reallusion.com/ai-studio/', 'Features, workflows, models.'],
+      ['AI Cloud Plans (point costs)', 'https://ai.reallusion.com/plans.html', 'Every model\'s point price; plan allowances; top-ups.'],
+      ['AI Studio Manual — Installation (v1.1)', 'https://manual.reallusion.com/ai-studio/ui/install.htm', 'Compatible versions: iClone 8.75, CC 5.13 / 4.73.'],
+      ['FAQ: Maximizing Credit Efficiency', 'https://discussions.reallusion.com/t/faq-maximizing-credit-efficiency-preventing-ai-glitches/17286', 'Official tips: presets, actor matching, image-first.'],
+      ['AI Studio forum', 'https://discussions.reallusion.com/c/ai-studio/94', 'User reports, fixes, challenges with free points.'],
+      ['CC 5.13 release (AI Studio goes standalone)', 'https://discussions.reallusion.com/t/character-creator-5-13-is-now-released-independent-ai-studio-workflow-enhancements-and-bug-fixes/18378', ''],
+      ['CC5 vs CC4 feature table', 'https://www.reallusion.com/character-creator/', ''],
+      ['Top 5 reasons to upgrade CC4 → CC5', 'https://magazine.reallusion.com/2026/11/20/top-5-reasons-to-upgrade-to-the-latest-character-creator-5-now/', 'AI 3D Generator, CC Wrap, Headshot.'],
+      ['Voice Performer for iClone', 'https://www.reallusion.com/iclone/voice-performer.html', 'Audio-to-face acting (30 pts / apply).'],
+      ['iClone Personal + AI Studio launch', 'https://digitalproduction.com/2026/06/25/iclone-personal-is-free-now/', 'Free tier, 500 points, commercial-rights note.'],
+      ['Reallusion Courses library', 'https://courses.reallusion.com/library', 'Video tutorials incl. AI Studio 1.1 and Talking Avatar.']
+    ];
+    var h = '';
+    for (var i = 0; i < S.length; i++) {
+      h += '<div class="card"><a href="' + S[i][1] + '" target="_blank" rel="noopener"><b>' + esc(S[i][0]) + '</b></a>' + (S[i][2] ? '<p class="small muted">' + esc(S[i][2]) + '</p>' : '') + '</div>';
+    }
+    $('srcList').innerHTML = h;
+  })();
+
+  /* ---------- version + restore tab + SW ---------- */
+  $('verBadge').textContent = 'v' + APP_VERSION;
+  $('footVer').textContent = 'v' + APP_VERSION;
+  var lastTab = store.get('tab', 'start');
+  if ($('tab-' + lastTab)) { showTab(lastTab); }
+
+  if ('serviceWorker' in navigator) {
+    try {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('sw.js').then(function () {}, function () {});
+      });
+    } catch (e) {}
+  }
+})();
+</script>
+</body>
+</html>
