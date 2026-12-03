@@ -1,4 +1,4 @@
-# AI Studio Sidekick — v1.0.3
+# AI Studio Sidekick — v1.0.4
 
 **Live app (GitHub Pages):** https://davidfliesen.github.io/AI-Studio-Sidekick/
 **Repo:** https://github.com/DavidFliesen/AI-Studio-Sidekick
@@ -14,7 +14,7 @@ An unofficial, visual study guide to **Reallusion AI Studio**. It's built for sp
 | **Start** | What AI Studio is, the CC → iClone → AI Studio → Edit pipeline, the 5 ways to generate, a setup checklist (saved on the device) and a glossary |
 | **Models** | Every model listed on Reallusion's AI Cloud Plans page, with point cost per 5 s or per image, best use and pitfalls, plus filter chips and "quick picks" |
 | **Points & $** | Plan allowances, points-to-dollars, what a month buys, a credit calculator, the 10 biggest point leaks, and the zero-point tools you already own |
-| **iClone vs CC** | When to use Character Creator, iClone 8 or AI Studio alone: a tap-a-goal route finder and the version requirements |
+| **iClone vs CC** | Tappable tool cards (Character Creator, iClone 8, AI Studio alone) showing what each is for, what it unlocks and when to skip it; goals that use the selected tool are highlighted in the route finder; version requirements |
 | **CC4 vs CC5** | A capability table for AI Studio work and an upgrade verdict for the vent project |
 | **Plan Workflow** | The test ladder, 8 production phases, golden rules and a **shot budget planner** with a vent-sketch template and a "plan vs blind 1080p" comparison |
 | **Vent Act** | The ventriloquist two-shot playbook: trigger names, staging diagram, step-by-step, the "not talking" mouth trick, hiding hands, a reaction library and a **prompt builder** |
@@ -52,6 +52,7 @@ Settings → Pages → Source: **Deploy from a branch** → Branch: **main**, fo
 
 ## Version history
 
+- **1.0.4** (Dec 3, 2026): new pixel-art logo (ventriloquist dummy under a stage spotlight with velvet curtains) and pixel-art link-preview card; iClone vs CC cards are now tappable, with a detail panel and goal highlighting.
 - **1.0.3** (Dec 3, 2026): new illustrated raster logo (shaded ventriloquist dummy "sidekick" in a teal beret and gold bow tie); all app icons and the link-preview card updated.
 - **1.0.2** (Dec 3, 2026): added a large social link-preview card (Open Graph + Twitter tags, `og-image.png`).
 - **1.0.1** (Dec 3, 2026): renamed from Studio Sidekick to **AI Studio Sidekick**; new repo and Pages link.

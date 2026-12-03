@@ -11,16 +11,16 @@
 <meta property="og:title" content="AI Studio Sidekick — Learn Reallusion AI Studio">
 <meta property="og:description" content="Free visual guide to Reallusion AI Studio: which models to use, what they cost in AI Points, iClone vs Character Creator, CC4 vs CC5, and a shot planner that stops credit burn.">
 <meta property="og:url" content="https://davidfliesen.github.io/AI-Studio-Sidekick/">
-<meta property="og:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.3">
-<meta property="og:image:secure_url" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.3">
+<meta property="og:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.4">
+<meta property="og:image:secure_url" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.4">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="AI Studio Sidekick logo: a cheeky ventriloquist dummy in a teal beret and gold bow tie, plus the app's main features">
+<meta property="og:image:alt" content="Pixel-art ventriloquist dummy in a teal beret under a stage spotlight, with the AI Studio Sidekick title and main features">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Studio Sidekick — Learn Reallusion AI Studio">
 <meta name="twitter:description" content="Which models to use, what they cost, and how to plan shots so you don't burn AI Points.">
-<meta name="twitter:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.3">
+<meta name="twitter:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.4">
 <meta name="theme-color" content="#0d1226">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -33,7 +33,7 @@
 html,body{background:#0d1226;color:#e8ecff;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;line-height:1.5;-webkit-text-size-adjust:100%}
 a{color:#2dd4bf}
 header.top{background:#0d1226;padding:14px 16px 8px;padding-top:calc(14px + env(safe-area-inset-top));display:flex;align-items:center;gap:12px;border-bottom:1px solid #1f2850}
-header.top img{width:44px;height:44px;border-radius:11px}
+header.top img{width:44px;height:44px;border-radius:11px;image-rendering:pixelated}
 header.top h1{font-size:20px;line-height:1.1;letter-spacing:.2px}
 header.top p{font-size:12.5px;color:#9aa4d6}
 .ver{margin-left:auto;font-size:11px;background:#1d2550;color:#ffd166;border:1px solid #33407a;border-radius:20px;padding:3px 9px;white-space:nowrap}
@@ -115,6 +115,11 @@ details > div{padding:0 0 12px}
 .stage{display:grid;grid-template-columns:1fr;gap:8px}
 .stage svg{width:100%;height:auto;background:#0f1530;border-radius:12px;border:1px solid #26305c}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#2dd4bf;color:#06201d;font-weight:800;padding:10px 16px;border-radius:22px;display:none;z-index:50}
+.toolcard{display:block;width:100%;text-align:left;font-family:inherit;color:#e8ecff;background:#161d3a;border:2px solid #26305c;border-radius:14px;padding:12px;cursor:pointer}
+.toolcard h4{margin-top:0}
+.toolcard.on{border-color:#2dd4bf;background:#18304a}
+.toolcard.on h4{color:#2dd4bf}
+.matrix button.dim{opacity:.38}
 .matrix button{display:block;width:100%;text-align:left;background:#161d3a;color:#e8ecff;border:1px solid #26305c;border-radius:12px;padding:11px 12px;margin:6px 0;font-size:14.5px;cursor:pointer}
 .matrix button.on{border-color:#ffd166;background:#22264a}
 .answer{display:none}
@@ -129,7 +134,7 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
     <h1>AI Studio Sidekick</h1>
     <p>Learn Reallusion AI Studio and spend your points wisely</p>
   </div>
-  <span class="ver" id="verBadge">v1.0.3</span>
+  <span class="ver" id="verBadge">v1.0.4</span>
 </header>
 
 <nav class="tabs" id="tabs">
@@ -258,11 +263,13 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
 <!-- ================= TOOLS ================= -->
 <section class="tab" id="tab-tools">
   <h2>iClone 8 vs Character Creator vs AI Studio alone</h2>
-  <div class="grid three">
-    <div class="card"><h4>Character Creator</h4><p class="small"><b>The dressing room.</b> One character at a time, standing still. Build, outfit and morph. Create an AI Actor from it. 3D to Image for portraits, turnarounds and costume tests.</p></div>
-    <div class="card hl"><h4>iClone 8</h4><p class="small"><b>The stage.</b> Anything that moves or has timing: two actors together, camera moves, lip-sync, reactions, blocking. The home of 3D to Video.</p></div>
-    <div class="card"><h4>AI Studio alone</h4><p class="small"><b>The sketchbook.</b> Quick ideas, reference-only clips, talking avatars from a still, image edits — when you don't need exact staging.</p></div>
+  <p class="muted small">Tap a tool to compare what it's for, what it unlocks in AI Studio and when to skip it.</p>
+  <div class="grid three" id="toolCards">
+    <button class="toolcard" data-t="cc"><h4>Character Creator</h4><p class="small"><b>The dressing room.</b> One character at a time, standing still. Build, outfit and morph.</p></button>
+    <button class="toolcard" data-t="ic"><h4>iClone 8</h4><p class="small"><b>The stage.</b> Anything that moves or has timing. The home of 3D to Video.</p></button>
+    <button class="toolcard" data-t="ai"><h4>AI Studio alone</h4><p class="small"><b>The sketchbook.</b> Quick ideas and clips when exact staging doesn't matter.</p></button>
   </div>
+  <div class="card hl" id="toolDetail"></div>
 
   <h3>Tap what you want to do</h3>
   <div class="matrix" id="toolMatrix"></div>
@@ -468,13 +475,13 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
 </section>
 
 </main>
-<footer>AI Studio Sidekick <span id="footVer">v1.0.3</span> · Unofficial guide · Prices checked Dec 3, 2026</footer>
+<footer>AI Studio Sidekick <span id="footVer">v1.0.4</span> · Unofficial guide · Prices checked Dec 3, 2026</footer>
 <div class="toast" id="toast">Copied</div>
 
 <script>
 (function () {
   'use strict';
-  var APP_VERSION = '1.0.3';
+  var APP_VERSION = '1.0.4';
 
   /* ---------- storage (safe) ---------- */
   var store = {
@@ -802,18 +809,68 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
       ['Storyboard or poster image', 'AI Studio alone → Image Create (GPT Image 2.5, 11–19)', 'No 3D needed when exact posing doesn\'t matter.'],
       ['Turn dummy photos into a 3D model', 'AI Studio / CC5.2 AI Mesh → rig in CC (AccuRIG; CC Wrap on CC5)', 'Costs 48–102 pts per mesh, and you still need a jaw bone to animate it talking.']
     ];
+    var TAG = { cc: ['Character Creator', 'v'], ic: ['iClone 8', 't'], ai: ['AI Studio alone', 'g'] };
+    function goalTools(g) {
+      var r = g[1], t = [];
+      if (r.indexOf('Character Creator') === 0 || r.indexOf('rig in CC') >= 0) { t.push('cc'); }
+      if (r.indexOf('iClone') >= 0) { t.push('ic'); }
+      if (r.indexOf('AI Studio') === 0) { t.push('ai'); }
+      return t;
+    }
     var h = '';
-    for (var i = 0; i < G.length; i++) { h += '<button data-i="' + i + '">' + esc(G[i][0]) + '</button>'; }
+    for (var i = 0; i < G.length; i++) {
+      var tg = goalTools(G[i]), pills = '';
+      for (var q = 0; q < tg.length; q++) { pills += ' <span class="pill ' + TAG[tg[q]][1] + '">' + TAG[tg[q]][0] + '</span>'; }
+      h += '<button data-i="' + i + '" data-tools="' + tg.join(' ') + '">' + esc(G[i][0]) + pills + '</button>';
+    }
     $('toolMatrix').innerHTML = h;
+    var TOOLS = {
+      cc: { name: 'Character Creator (CC4 4.73 / CC5 5.13)',
+        for: ['Building, outfitting and morphing one character', 'Create AI Actor from 3D (clean, consistent angles)', '3D to Image: portraits, turnarounds, costume and style tests', 'Rigging a static model with AccuRIG (CC Wrap on CC5.2+)'],
+        unlocks: '3D to Image, Create AI Actor from 3D. (3D to Video works best from iClone, where motion lives.)',
+        skip: 'Anything with motion, timing, a second character or a camera move. Use iClone instead.',
+        cost: '0 points to build. Stills 11–36 pts each.' },
+      ic: { name: 'iClone 8 (8.75+)',
+        for: ['Two or more characters sharing one shot', 'Lip-sync your voice clips with AccuLips (free)', 'The vent trick: low-strength lips + held smile', 'Camera moves, blocking, comedic reaction timing', '3D to Video, where your animation guides the AI'],
+        unlocks: '3D to Image, 3D to Video, Create AI Actor from 3D, Voice Performer (30 pts per apply).',
+        skip: 'Single-character look tests (CC is lighter), or throwaway idea clips (AI Studio alone is faster).',
+        cost: '0 points for all previz. Video 50–200 pts per 5 s at 480p–720p.' },
+      ai: { name: 'AI Studio on its own',
+        for: ['AI Actors from your own photos (Basic mode)', 'Storyboards, posters and concept frames', 'Talking Avatar from a still (InfiniteTalk, 1–2 people)', 'Reference-only video when exact staging doesn\'t matter'],
+        unlocks: 'Image Create/Edit, Video Create/Edit, Talking Avatar, upscaling, TTS. No 3D features.',
+        skip: 'Shots that need exact posing, hidden hands, subtle mouth control or both characters reacting on cue.',
+        cost: 'Images 11–34 pts. Video 25–600 pts per 5 s. Talking Avatar 35 per 5 s.' }
+    };
+    function pickTool(t) {
+      var cards = $('toolCards').getElementsByTagName('button');
+      for (var a = 0; a < cards.length; a++) { cards[a].className = 'toolcard' + (cards[a].getAttribute('data-t') === t ? ' on' : ''); }
+      var d = TOOLS[t], li = '';
+      for (var b = 0; b < d['for'].length; b++) { li += '<li>' + esc(d['for'][b]) + '</li>'; }
+      $('toolDetail').innerHTML = '<h4>' + esc(d.name) + '</h4><p class="small"><b style="color:#4ade80">Use it for:</b></p><ul class="list small">' + li + '</ul>' +
+        '<p class="small"><b style="color:#2dd4bf">Unlocks in AI Studio:</b> ' + esc(d.unlocks) + '</p>' +
+        '<p class="small"><b style="color:#ff9a8f">Skip it for:</b> ' + esc(d.skip) + '</p>' +
+        '<p class="small"><b style="color:#ffd166">Points:</b> ' + esc(d.cost) + '</p>' +
+        '<p class="small muted">Goals below that use this tool are highlighted.</p>';
+      var gb = $('toolMatrix').getElementsByTagName('button');
+      for (var c2 = 0; c2 < gb.length; c2++) {
+        var on = gb[c2].className.indexOf('on') >= 0;
+        var match = (' ' + gb[c2].getAttribute('data-tools') + ' ').indexOf(' ' + t + ' ') >= 0;
+        gb[c2].className = (on ? 'on' : '') + (match ? '' : ' dim');
+      }
+      store.set('tool', t);
+    }
+    var tc = $('toolCards').getElementsByTagName('button');
+    for (var z = 0; z < tc.length; z++) { tc[z].addEventListener('click', function () { pickTool(this.getAttribute('data-t')); }); }
     var bs = $('toolMatrix').getElementsByTagName('button');
     for (var j = 0; j < bs.length; j++) {
       bs[j].addEventListener('click', function () {
-        for (var k = 0; k < bs.length; k++) { bs[k].className = ''; }
-        this.className = 'on';
+        for (var k = 0; k < bs.length; k++) { bs[k].className = bs[k].className.replace('on', '').replace(/^\s+|\s+$/g, ''); }
+        this.className = (this.className + ' on').replace(/^\s+/, '');
         var g = G[parseInt(this.getAttribute('data-i'), 10)];
         $('toolAnswer').innerHTML = '<h4>Route</h4><p><b>' + esc(g[1]) + '</b></p><p class="small">' + esc(g[2]) + '</p>';
       });
     }
+    pickTool(store.get('tool', 'ic'));
   })();
 
   /* ---------- phases ---------- */
