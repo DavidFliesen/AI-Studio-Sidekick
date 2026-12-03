@@ -1,4 +1,4 @@
-# AI Studio Sidekick — v1.0.2
+# AI Studio Sidekick — v1.0.3
 
 **Live app (GitHub Pages):** https://davidfliesen.github.io/AI-Studio-Sidekick/
 **Repo:** https://github.com/DavidFliesen/AI-Studio-Sidekick
@@ -52,6 +52,7 @@ Settings → Pages → Source: **Deploy from a branch** → Branch: **main**, fo
 
 ## Version history
 
+- **1.0.3** (Dec 3, 2026): new illustrated raster logo (shaded ventriloquist dummy "sidekick" in a teal beret and gold bow tie); all app icons and the link-preview card updated.
 - **1.0.2** (Dec 3, 2026): added a large social link-preview card (Open Graph + Twitter tags, `og-image.png`).
 - **1.0.1** (Dec 3, 2026): renamed from Studio Sidekick to **AI Studio Sidekick**; new repo and Pages link.
 - **1.0.0** (Dec 3, 2026): first release.
