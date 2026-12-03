@@ -1,4 +1,4 @@
-# AI Studio Sidekick — v1.0.1
+# AI Studio Sidekick — v1.0.2
 
 **Live app (GitHub Pages):** https://davidfliesen.github.io/AI-Studio-Sidekick/
 **Repo:** https://github.com/DavidFliesen/AI-Studio-Sidekick
@@ -24,6 +24,7 @@ An unofficial, visual study guide to **Reallusion AI Studio**. It's built for sp
 
 ```
 index.html               App (HTML + CSS + ES5 JS in one file)
+og-image.png             1200×630 link-preview image (Facebook, Messenger, X, LinkedIn)
 manifest.json            PWA manifest
 sw.js                    Service worker (offline cache, network-first page)
 icons/icon-192.png
@@ -37,6 +38,10 @@ README.md
 
 Settings → Pages → Source: **Deploy from a branch** → Branch: **main**, folder **/ (root)** → Save. The live link above works a minute or two later.
 
+## Link previews
+
+`index.html` has Open Graph and Twitter Card tags pointing at `og-image.png`, so shared links show a large preview card. If Facebook or Messenger still shows an old preview, paste the link into https://developers.facebook.com/tools/debug/ and tap **Scrape Again**. If you change the image, bump the `?v=` number on the `og:image` tags.
+
 ## Notes
 
 - ES5-only JavaScript, no CSS custom properties, hex colors hard-coded.
@@ -47,5 +52,6 @@ Settings → Pages → Source: **Deploy from a branch** → Branch: **main**, fo
 
 ## Version history
 
+- **1.0.2** (Dec 3, 2026): added a large social link-preview card (Open Graph + Twitter tags, `og-image.png`).
 - **1.0.1** (Dec 3, 2026): renamed from Studio Sidekick to **AI Studio Sidekick**; new repo and Pages link.
 - **1.0.0** (Dec 3, 2026): first release.

@@ -1,5 +1,5 @@
-/* AI Studio Sidekick service worker — v1.0.1 (ES5) */
-var CACHE = 'ai-studio-sidekick-v1.0.1';
+/* AI Studio Sidekick service worker — v1.0.2 (ES5) */
+var CACHE = 'ai-studio-sidekick-v1.0.2';
 var SHELL = [
   './',
   './index.html',
