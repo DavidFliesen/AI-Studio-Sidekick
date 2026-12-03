@@ -1,5 +1,5 @@
-/* AI Studio Sidekick service worker — v1.0.4 (ES5) */
-var CACHE = 'ai-studio-sidekick-v1.0.4';
+/* AI Studio Sidekick service worker — v1.0.5 (ES5) */
+var CACHE = 'ai-studio-sidekick-v1.0.5';
 var SHELL = [
   './',
   './index.html',
@@ -7,7 +7,14 @@ var SHELL = [
   './icons/icon-192.png',
   './icons/icon-512.png',
   './icons/icon-maskable-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/apple-touch-icon.png',
+  './img/vent-hero.png',
+  './img/vent-staging.png',
+  './img/vent-dummy-speaks.png',
+  './img/vent-human-speaks.png',
+  './img/vent-reactions.png',
+  './fonts/PressStart2P.woff2',
+  './fonts/PressStart2P.woff'
 ];
 
 self.addEventListener('install', function (e) {

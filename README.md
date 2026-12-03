@@ -1,4 +1,4 @@
-# AI Studio Sidekick — v1.0.4
+# AI Studio Sidekick — v1.0.5
 
 **Live app (GitHub Pages):** https://davidfliesen.github.io/AI-Studio-Sidekick/
 **Repo:** https://github.com/DavidFliesen/AI-Studio-Sidekick
@@ -17,7 +17,7 @@ An unofficial, visual study guide to **Reallusion AI Studio**. It's built for sp
 | **iClone vs CC** | Tappable tool cards (Character Creator, iClone 8, AI Studio alone) showing what each is for, what it unlocks and when to skip it; goals that use the selected tool are highlighted in the route finder; version requirements |
 | **CC4 vs CC5** | A capability table for AI Studio work and an upgrade verdict for the vent project |
 | **Plan Workflow** | The test ladder, 8 production phases, golden rules and a **shot budget planner** with a vent-sketch template and a "plan vs blind 1080p" comparison |
-| **Vent Act** | The ventriloquist two-shot playbook: trigger names, staging diagram, step-by-step, the "not talking" mouth trick, hiding hands, a reaction library and a **prompt builder** |
+| **Vent Act** | The ventriloquist two-shot playbook, illustrated in pixel art: a stage banner, cast cards with trigger names, a numbered staging diagram, a 9-step timeline with point costs, illustrated "who's talking" two-shots, hiding hands, a tappable 20-sprite reaction library and a **prompt builder** with a live sprite preview |
 | **Sources** | Official links used, checked Dec 3, 2026 |
 
 ## Files
@@ -31,6 +31,13 @@ icons/icon-192.png
 icons/icon-512.png
 icons/icon-maskable-512.png
 icons/apple-touch-icon.png
+img/vent-hero.png         Pixel-art stage banner
+img/vent-staging.png      Pixel-art staging diagram (markers 1–4)
+img/vent-dummy-speaks.png Two-shot: dummy talking
+img/vent-human-speaks.png Two-shot: ventriloquist talking
+img/vent-reactions.png    Sprite sheet: 10 dummy + 10 ventriloquist reactions
+fonts/PressStart2P.woff2  Pixel font for Vent Act headings (SIL Open Font License)
+fonts/PressStart2P.woff
 README.md
 ```
 
@@ -52,6 +59,7 @@ Settings → Pages → Source: **Deploy from a branch** → Branch: **main**, fo
 
 ## Version history
 
+- **1.0.5** (Dec 3, 2026): Vent Act tab redesigned with pixel art (stage banner, staging diagram, talking two-shots, 20 reaction sprites, live prompt preview) and a bundled pixel font; the vector staging diagram is gone.
 - **1.0.4** (Dec 3, 2026): new pixel-art logo (ventriloquist dummy under a stage spotlight with velvet curtains) and pixel-art link-preview card; iClone vs CC cards are now tappable, with a detail panel and goal highlighting.
 - **1.0.3** (Dec 3, 2026): new illustrated raster logo (shaded ventriloquist dummy "sidekick" in a teal beret and gold bow tie); all app icons and the link-preview card updated.
 - **1.0.2** (Dec 3, 2026): added a large social link-preview card (Open Graph + Twitter tags, `og-image.png`).

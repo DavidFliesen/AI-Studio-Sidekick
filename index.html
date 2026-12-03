@@ -11,8 +11,8 @@
 <meta property="og:title" content="AI Studio Sidekick — Learn Reallusion AI Studio">
 <meta property="og:description" content="Free visual guide to Reallusion AI Studio: which models to use, what they cost in AI Points, iClone vs Character Creator, CC4 vs CC5, and a shot planner that stops credit burn.">
 <meta property="og:url" content="https://davidfliesen.github.io/AI-Studio-Sidekick/">
-<meta property="og:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.4">
-<meta property="og:image:secure_url" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.4">
+<meta property="og:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.5">
+<meta property="og:image:secure_url" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.5">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="AI Studio Sidekick — Learn Reallusion AI Studio">
 <meta name="twitter:description" content="Which models to use, what they cost, and how to plan shots so you don't burn AI Points.">
-<meta name="twitter:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.4">
+<meta name="twitter:image" content="https://davidfliesen.github.io/AI-Studio-Sidekick/og-image.png?v=1.0.5">
 <meta name="theme-color" content="#0d1226">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -124,6 +124,30 @@ details > div{padding:0 0 12px}
 .matrix button.on{border-color:#ffd166;background:#22264a}
 .answer{display:none}
 .answer.on{display:block}
+@font-face{font-family:"PressStart";src:url(fonts/PressStart2P.woff2) format("woff2"),url(fonts/PressStart2P.woff) format("woff");font-display:swap}
+.px{font-family:"PressStart",monospace;letter-spacing:.5px;line-height:1.5;text-shadow:2px 2px 0 #2a0f5c}
+h2.px{font-size:17px;color:#ffd166;margin:16px 0 8px}
+h3.px{font-size:13px;color:#2dd4bf;margin:26px 0 10px}
+.vhero img,.pximg{display:block;width:100%;height:auto;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:12px;border:3px solid #0a0618;box-shadow:0 0 0 2px #ffd166}
+.vhero{margin:4px 0 6px}
+.pxcard{padding:10px}
+.pxcard h4{margin-top:12px}
+.sprite{display:inline-block;width:88px;height:88px;flex:0 0 88px;background-image:url(img/vent-reactions.png);background-size:1000% 200%;background-repeat:no-repeat;image-rendering:pixelated;image-rendering:crisp-edges;border-radius:10px;border:2px solid #0a0618;box-shadow:0 0 0 2px #33407a}
+.cast .castrow{display:flex;gap:12px;align-items:center;margin:6px 0}
+.cast .grow{flex:1 1 auto}
+.legend > div{display:flex;gap:10px;align-items:flex-start;margin:10px 4px;font-size:14px}
+.num{flex:0 0 26px;height:26px;border-radius:50%;background:#ffd166;color:#0a0618;border:2px solid #0a0618;font-family:"PressStart",monospace;font-size:11px;display:inline-flex;align-items:center;justify-content:center;box-shadow:2px 2px 0 #2a0f5c}
+.steps details summary{display:flex;align-items:center;gap:10px}
+.steps details summary:before{content:none}
+.steps details summary .st{flex:1 1 auto}
+.steps details[open]{border-color:#2dd4bf}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:8px 0 14px}
+.rtile{background:#161d3a;border:2px solid #26305c;border-radius:12px;padding:8px 6px;color:#e8ecff;font-family:inherit;font-size:12.5px;line-height:1.25;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}
+.rtile:active,.rtile:hover{border-color:#ffd166}
+.preview{display:flex;gap:14px;justify-content:center;margin:4px 0 8px}
+.preview > div{display:flex;flex-direction:column;align-items:center;gap:6px;max-width:150px}
+.preview .sprite{width:120px;height:120px;flex-basis:120px}
+.tiny{font-size:12px;color:#9aa4d6;text-align:center}
 footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7f89b8}
 </style>
 </head>
@@ -134,7 +158,7 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
     <h1>AI Studio Sidekick</h1>
     <p>Learn Reallusion AI Studio and spend your points wisely</p>
   </div>
-  <span class="ver" id="verBadge">v1.0.4</span>
+  <span class="ver" id="verBadge">v1.0.5</span>
 </header>
 
 <nav class="tabs" id="tabs">
@@ -380,59 +404,78 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
 
 <!-- ================= VENT ================= -->
 <section class="tab" id="tab-vent">
-  <h2>The Vent Act playbook</h2>
-  <p class="muted">Two characters, one shot, hands hidden, a dummy that talks and a ventriloquist who's "not" talking.</p>
+  <div class="vhero"><img src="img/vent-hero.png" alt="Pixel-art stage: a ventriloquist and his dummy under a spotlight below a THE VENT ACT marquee" width="960" height="448"></div>
+  <h2 class="px">The Vent Act playbook</h2>
+  <p class="muted">Two characters in one shot. Hands stay hidden. The dummy talks, and the ventriloquist is "not" talking.</p>
 
-  <div class="card">
-    <label class="f">Ventriloquist's trigger name</label>
-    <input type="text" id="nmHuman" value="Vic">
-    <label class="f">Dummy's trigger name</label>
-    <input type="text" id="nmDummy" value="Woody">
-    <p class="small muted">Use the exact trigger names you give the AI Actors in AI Studio. Everything below updates.</p>
+  <div class="card cast">
+    <div class="castrow"><span class="sprite" style="background-position:0% 100%"></span><div class="grow"><label class="f">Ventriloquist's trigger name</label><input type="text" id="nmHuman" value="Vic"></div></div>
+    <div class="castrow"><span class="sprite" style="background-position:0% 0%"></span><div class="grow"><label class="f">Dummy's trigger name</label><input type="text" id="nmDummy" value="Woody"></div></div>
+    <p class="small muted">Use the exact trigger names you give the AI Actors in AI Studio. Everything on this tab updates.</p>
   </div>
 
-  <h3>Staging diagram</h3>
-  <div class="stage card" id="stageSvg"></div>
+  <h3 class="px">Staging</h3>
+  <div class="card pxcard">
+    <img class="pximg" src="img/vent-staging.png" alt="Pixel-art staging diagram: chest-up camera frame, frame line, operating arm and the dummy's jaw slot, marked 1 to 4" width="800" height="512">
+    <div class="legend">
+      <div><span class="num">1</span><span><b>Camera frame.</b> Chest-up two-shot, locked off. Both faces fill the upper two-thirds.</span></div>
+      <div><span class="num">2</span><span><b>Frame line.</b> Every hand stays below it: <span class="nH">Vic</span>'s free hand and <span class="nD">Woody</span>'s hands.</span></div>
+      <div><span class="num">3</span><span><b>Operating arm.</b> <span class="nH">Vic</span>'s arm goes behind <span class="nD">Woody</span>'s back. <span class="nD">Woody</span> sits on his knee, heads at similar height.</span></div>
+      <div><span class="num">4</span><span><b>Jaw slot.</b> <span class="nD">Woody</span>'s mouth is a hinge with seams at the corners, not human lips.</span></div>
+    </div>
+  </div>
 
-  <h3>Step by step</h3>
-  <div id="ventSteps"></div>
+  <h3 class="px">Step by step</h3>
+  <div id="ventSteps" class="steps"></div>
 
-  <h3>The "not talking" mouth trick</h3>
+  <h3 class="px">The mouth trick</h3>
   <div class="grid two">
-    <div class="card hl"><h4>When the DUMMY speaks</h4><ul class="list small">
-      <li><b><span class="nD">Dummy</span>:</b> jaw drops and snaps shut on each syllable (puppet jaw, not human lips). Eyes may slide toward the partner.</li>
-      <li><b><span class="nH">Vic</span>:</b> fixed, tight smile; teeth slightly apart; lips barely tremble <b>in sync</b> with the dummy's line.</li>
-      <li><b>In iClone:</b> apply the dummy's clip with AccuLips to the dummy at full strength. Apply the <i>same clip</i> to the ventriloquist, then turn its lip / jaw strength way down (start ~15%) and layer a held tight-smile expression.</li>
-    </ul></div>
-    <div class="card"><h4>When the VENTRILOQUIST speaks</h4><ul class="list small">
-      <li><b><span class="nH">Vic</span>:</b> normal, full lip-sync.</li>
-      <li><b><span class="nD">Dummy</span>:</b> jaw <b>stays shut</b>. It reacts with head and eyes only — this is where the comedy lives.</li>
-      <li><b>In iClone:</b> no lip track on the dummy for these lines; keyframe a head turn, side-eye or slow blink instead.</li>
-    </ul></div>
+    <div class="card pxcard hl">
+      <img class="pximg" src="img/vent-dummy-speaks.png" alt="Pixel-art two-shot: the dummy talks with its jaw open while the ventriloquist holds a tight smile" width="640" height="384">
+      <h4>When <span class="nD">Woody</span> speaks</h4>
+      <ul class="list small">
+        <li><b><span class="nD">Woody</span>:</b> jaw drops and snaps shut on each syllable. Eyes slide toward the partner.</li>
+        <li><b><span class="nH">Vic</span>:</b> fixed tight smile with teeth slightly apart. Lips barely tremble in sync.</li>
+        <li><b>iClone:</b> AccuLips on <span class="nD">Woody</span> at full strength. Put the same clip on <span class="nH">Vic</span>, set lip/jaw strength to about 15% and hold a tight-smile expression.</li>
+      </ul>
+    </div>
+    <div class="card pxcard">
+      <img class="pximg" src="img/vent-human-speaks.png" alt="Pixel-art two-shot: the ventriloquist talks while the dummy keeps its jaw shut and side-eyes him" width="640" height="384">
+      <h4>When <span class="nH">Vic</span> speaks</h4>
+      <ul class="list small">
+        <li><b><span class="nH">Vic</span>:</b> normal, full lip-sync.</li>
+        <li><b><span class="nD">Woody</span>:</b> jaw <b>stays shut</b>. He reacts with head and eyes only. This is where the comedy lives.</li>
+        <li><b>iClone:</b> no lip track on <span class="nD">Woody</span> for these lines. Keyframe a side-eye, head turn or slow blink instead.</li>
+      </ul>
+    </div>
   </div>
   <div class="card warn small"><p><b>AI gotcha:</b> video models love to make <i>both</i> faces talk. Name only one speaker per shot, describe the other as silent, and keep each shot to one line. If the subtle 15% lip tremble gets lost in the AI render, push it to 25–30% in iClone and try a closer framing.</p></div>
 
-  <h3>Hiding hands</h3>
+  <h3 class="px">Hiding hands</h3>
   <div class="card">
     <ul class="list small">
-      <li><b>Frame chest-up.</b> Set the iClone camera so both characters are cut off at mid-chest — hands never enter frame.</li>
-      <li><b>Operating hand:</b> the ventriloquist's arm goes behind the dummy's back (that's realistic). Put the dummy on his knee or forearm.</li>
-      <li><b>Free hand:</b> rest it on his own knee, below the frame line.</li>
-      <li><b>Dummy's hands:</b> resting in its lap, below frame.</li>
-      <li><b>In the prompt:</b> say "hands out of frame" and "static camera". Avoid gestures like pointing or waving.</li>
+      <li><b>Frame chest-up.</b> Cut both characters off at mid-chest so hands never enter frame (marker 2).</li>
+      <li><b>Operating hand:</b> behind the dummy's back, which is how real ventriloquists work (marker 3).</li>
+      <li><b>Free hand and the dummy's hands:</b> resting low, below the frame line.</li>
+      <li><b>In the prompt:</b> say "hands out of frame" and "static camera". Avoid pointing, waving and other gestures.</li>
       <li><b>Avoid wide shots</b> except one establishing shot. Wides show hands and cost the same.</li>
     </ul>
   </div>
 
-  <h3>Comedic reaction library</h3>
-  <div class="grid two">
-    <div class="card"><h4>Dummy reactions</h4><div id="reactD"></div></div>
-    <div class="card"><h4>Ventriloquist reactions</h4><div id="reactH"></div></div>
-  </div>
-  <p class="small muted">Timing tip: leave a 0.5–1 s silent beat after every punchline in your audio edit. That gap is where the reaction lands — plan it in iClone before you generate.</p>
+  <h3 class="px">Reactions</h3>
+  <p class="small muted">Tap a reaction to load it into the prompt builder.</p>
+  <h4>Dummy</h4>
+  <div class="rgrid" id="reactD"></div>
+  <h4>Ventriloquist</h4>
+  <div class="rgrid" id="reactH"></div>
+  <p class="small muted">Timing tip: leave a 0.5–1 s silent beat after every punchline in your audio edit. That gap is where the reaction lands. Plan it in iClone before you generate.</p>
 
-  <h3>Prompt builder</h3>
+  <h3 class="px" id="pbHead">Prompt builder</h3>
   <div class="card">
+    <div class="preview">
+      <div><span class="sprite" id="pvD"></span><span class="tiny" id="pvDl"></span></div>
+      <div><span class="sprite" id="pvH"></span><span class="tiny" id="pvHl"></span></div>
+    </div>
     <div class="row">
       <div><label class="f">Shot</label><select id="pbShot"></select></div>
       <div><label class="f">Who speaks</label><select id="pbSpeaker">
@@ -475,13 +518,13 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
 </section>
 
 </main>
-<footer>AI Studio Sidekick <span id="footVer">v1.0.4</span> · Unofficial guide · Prices checked Dec 3, 2026</footer>
+<footer>AI Studio Sidekick <span id="footVer">v1.0.5</span> · Unofficial guide · Prices checked Dec 3, 2026</footer>
 <div class="toast" id="toast">Copied</div>
 
 <script>
 (function () {
   'use strict';
-  var APP_VERSION = '1.0.4';
+  var APP_VERSION = '1.0.5';
 
   /* ---------- storage (safe) ---------- */
   var store = {
@@ -1073,6 +1116,7 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
     else if (sp === 'N') { tip = 'Silent two-shot beat: Seedance 2.5 Flash 3D 720p (75 / 5 s). Draft it first at 480p (50).'; }
     else { tip = 'Talking shot: test with a Nano Banana Pro 3D to Image still (17), draft at 480p (50–70), then final on Seedance 2.0 3D to Video 720p (150 / 5 s). Attach this line\'s voice clip as the voice reference.'; }
     $('pbTip').textContent = tip;
+    updatePreview();
     store.set('pb', { shot: $('pbShot').value, sp: sp, rd: $('pbReactD').value, rh: $('pbReactH').value, set: $('pbSet').selectedIndex, sty: $('pbStyle').selectedIndex, line: $('pbLine').value });
   }
   var pbIds = ['pbShot', 'pbReactD', 'pbReactH', 'pbSet', 'pbStyle'];
@@ -1081,60 +1125,67 @@ footer{max-width:980px;margin:0 auto;padding:0 14px 40px;font-size:12px;color:#7
   $('pbLine').addEventListener('input', buildPrompt);
   $('pbCopy').addEventListener('click', function () { copyText($('pbOut').textContent); });
 
+  function spritePos(row, i) { return (i * 100 / 9).toFixed(4) + '% ' + (row * 100) + '%'; }
   function reactList(el, list, who) {
     var h = '';
     for (var i = 0; i < list.length; i++) {
-      h += '<div class="check" style="cursor:default"><span class="pill ' + (who === 'D' ? 'g' : 't') + '">' + (i + 1) + '</span><span class="small"><b>' + esc(list[i][2]) + '</b> — ' + esc(list[i][1].replace(/ (toward|at|of|from)$/, '')) + '</span></div>';
+      h += '<button class="rtile" data-i="' + i + '"><span class="sprite" style="background-position:' + spritePos(who === 'D' ? 0 : 1, i) + '"></span><b>' + esc(list[i][2]) + '</b></button>';
     }
     el.innerHTML = h;
+    var bs = el.getElementsByTagName('button');
+    for (var j = 0; j < bs.length; j++) {
+      bs[j].addEventListener('click', function () {
+        var r = list[parseInt(this.getAttribute('data-i'), 10)];
+        if (who === 'D') {
+          $('pbReactD').value = r[0];
+          $('pbSpeaker').value = r[0] === 'jaw' ? 'D' : ($('pbSpeaker').value === 'D' ? 'N' : $('pbSpeaker').value);
+        } else {
+          $('pbReactH').value = r[0];
+          if (r[0] === 'talk') { $('pbSpeaker').value = 'H'; if ($('pbReactD').value === 'jaw') { $('pbReactD').value = 'side'; } }
+          else if ($('pbSpeaker').value === 'H') { $('pbSpeaker').value = 'N'; }
+        }
+        buildPrompt();
+        toast('Loaded into prompt builder');
+        var top = $('pbHead').getBoundingClientRect().top + (window.pageYOffset || document.documentElement.scrollTop) - 60;
+        window.scrollTo(0, top);
+      });
+    }
   }
   reactList($('reactD'), REACT_D, 'D');
   reactList($('reactH'), REACT_H, 'H');
 
-  function stageSvg() {
-    var H = esc(nH()), D = esc(nD());
-    return '<svg viewBox="0 0 640 330" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Staging diagram">' +
-      '<rect x="0" y="0" width="640" height="330" fill="#0f1530"/>' +
-      '<rect x="150" y="20" width="340" height="190" rx="8" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="10 6"/>' +
-      '<text x="160" y="40" fill="#ffd166" font-size="14" font-weight="700">CAMERA FRAME (chest-up)</text>' +
-      '<line x1="150" y1="210" x2="490" y2="210" stroke="#ff7a6b" stroke-width="2"/>' +
-      '<text x="496" y="214" fill="#ff9a8f" font-size="12" font-weight="700">frame line</text>' +
-      '<circle cx="380" cy="95" r="36" fill="#2dd4bf"/>' +
-      '<rect x="335" y="135" width="90" height="140" rx="30" fill="#2dd4bf"/>' +
-      '<text x="380" y="100" text-anchor="middle" fill="#06201d" font-size="14" font-weight="800">' + H + '</text>' +
-      '<circle cx="265" cy="140" r="27" fill="#a78bfa"/>' +
-      '<rect x="240" y="168" width="50" height="70" rx="16" fill="#a78bfa"/>' +
-      '<rect x="252" y="150" width="26" height="9" rx="3" fill="#160f33"/>' +
-      '<text x="265" y="125" text-anchor="middle" fill="#160f33" font-size="11" font-weight="800">' + D + '</text>' +
-      '<path d="M340 190 C 315 205, 300 205, 292 200" fill="none" stroke="#06201d" stroke-width="7" stroke-linecap="round"/>' +
-      '<text x="20" y="250" fill="#e8ecff" font-size="12.5">Operating hand: behind the dummy\'s back</text>' +
-      '<text x="20" y="270" fill="#e8ecff" font-size="12.5">Free hands + dummy hands: below the frame line</text>' +
-      '<text x="20" y="290" fill="#e8ecff" font-size="12.5">Dummy sits on his knee, heads at similar height</text>' +
-      '<text x="20" y="310" fill="#9aa4d6" font-size="12">Jaw slot (dark bar) = puppet mouth, not human lips</text>' +
-      '</svg>';
+  function updatePreview() {
+    var di = 0, hi = 0, i;
+    for (i = 0; i < REACT_D.length; i++) { if (REACT_D[i][0] === $('pbReactD').value) { di = i; } }
+    for (i = 0; i < REACT_H.length; i++) { if (REACT_H[i][0] === $('pbReactH').value) { hi = i; } }
+    $('pvD').style.backgroundPosition = spritePos(0, di);
+    $('pvH').style.backgroundPosition = spritePos(1, hi);
+    $('pvDl').textContent = nD() + ': ' + REACT_D[di][2];
+    $('pvHl').textContent = nH() + ': ' + REACT_H[hi][2];
   }
 
   function ventSteps() {
     var H = esc(nH()), D = esc(nD());
     var S = [
-      ['1. Build the two AI Actors', 'AI Studio → AI Actor Creator. For <b>' + H + '</b>: front, 3/4 and profile photos, neutral expression, even light. For <b>' + D + '</b>: the same angles plus one shot with the <b>jaw dropped open</b> so the model learns it\'s a hinge, not lips. Name the triggers "' + H + '" and "' + D + '". Check each with one cheap test image.'],
-      ['2. Make 3D stand-ins in CC4', 'Pick a CC character close to ' + H + '\'s build. For ' + D + ', use a small stylized CC character (child proportions) or a neutral mannequin. Reallusion\'s FAQ warns that a mismatched stand-in causes glitches, so keep the size and shape close.'],
-      ['3. Stage it in iClone 8', D + ' sits on ' + H + '\'s knee, heads near the same height, angled slightly toward each other. ' + H + '\'s operating arm goes behind ' + D + '\'s back. Camera: chest-up two-shot, locked off. Add a second camera for close-ups.'],
-      ['4. Lay in the audio', 'Import your clips on the timeline in order with reaction gaps. Each line goes on the character who "says" it — plus ' + D + '\'s lines also go on ' + H + ' at low strength (the vent trick).'],
-      ['5. Lip-sync with AccuLips (free)', D + ': full strength on its lines (in the AI pass, the prompt and jaw-open reference turn it into a puppet jaw). ' + H + ': full on his own lines, about 15% plus a held tight smile on ' + D + '\'s lines.'],
-      ['6. Keyframe the comedy', 'On every punchline gap, add a reaction from the library below: head turns, side-eyes, double-takes. Play it back in grey 3D. Is it funny yet? Fix it here — it\'s free.'],
-      ['7. Test stills (≈17 pts each)', 'From each camera, run 3D to Image with Nano Banana Pro and both AI Actors. Approve look, light and likeness before any video.'],
-      ['8. Drafts, then finals', 'Per shot: 480p 3D to Video draft (50–70) → fix one thing → 720p final (75–150). Attach that line\'s voice clip as the voice reference. Upscale only keepers.'],
-      ['9. Cheap alternative to test early', 'Make one approved still of the two-shot and try InfiniteTalk (35 / 5 s) with a single line. If it animates the right mouth, it\'s a bargain for simple talking beats.']
+      ['Build the two AI Actors', '~50–250 pts once', 'AI Studio → AI Actor Creator. For <b>' + H + '</b>: front, 3/4 and profile photos, neutral expression, even light. For <b>' + D + '</b>: the same angles plus one shot with the <b>jaw dropped open</b>, so the model learns it\'s a hinge, not lips. Name the triggers "' + H + '" and "' + D + '". Check each with one cheap test image.'],
+      ['Make 3D stand-ins in CC4', '0 pts', 'Pick a CC character close to ' + H + '\'s build. For ' + D + ', use a small stylized CC character (child proportions) or a neutral mannequin. Reallusion\'s FAQ warns that a mismatched stand-in causes glitches, so keep the size and shape close.'],
+      ['Stage it in iClone 8', '0 pts', D + ' sits on ' + H + '\'s knee, heads near the same height, angled slightly toward each other. ' + H + '\'s operating arm goes behind ' + D + '\'s back. Camera: chest-up two-shot, locked off. Add a second camera for close-ups.'],
+      ['Lay in the audio', '0 pts', 'Import your clips on the timeline in order, with reaction gaps. Each line goes on the character who "says" it. ' + D + '\'s lines also go on ' + H + ' at low strength (the vent trick).'],
+      ['Lip-sync with AccuLips', '0 pts', D + ': full strength on its lines (the prompt and jaw-open reference turn it into a puppet jaw in the AI pass). ' + H + ': full strength on his own lines; about 15% plus a held tight smile on ' + D + '\'s lines.'],
+      ['Keyframe the comedy', '0 pts', 'On every punchline gap, add a reaction from the library below: head turns, side-eyes, double-takes. Play it back in grey 3D. Is it funny yet? Fix it here, where it\'s free.'],
+      ['Test stills', '≈17 pts each', 'From each camera, run 3D to Image with Nano Banana Pro and both AI Actors. Approve look, light and likeness before any video.'],
+      ['Drafts, then finals', '50–150 / 5 s', 'Per shot: 480p 3D to Video draft (50–70) → fix one thing → 720p final (75–150). Attach that line\'s voice clip as the voice reference. Upscale only keepers.'],
+      ['Cheap early test', '35 / 5 s', 'Make one approved still of the two-shot and try InfiniteTalk with a single line. If it animates the right mouth, it\'s a bargain for simple talking beats.']
     ];
     var h = '';
-    for (var i = 0; i < S.length; i++) { h += '<details' + (i === 0 ? ' open' : '') + '><summary>' + S[i][0] + '</summary><div class="small">' + S[i][1] + '</div></details>'; }
+    for (var i = 0; i < S.length; i++) {
+      h += '<details' + (i === 0 ? ' open' : '') + '><summary><span class="num">' + (i + 1) + '</span><span class="st">' + S[i][0] + '</span><span class="pill ' + (S[i][1] === '0 pts' ? 't' : 'g') + '">' + S[i][1] + '</span></summary><div class="small">' + S[i][2] + '</div></details>';
+    }
     return h;
   }
 
   function refreshNames() {
     store.set('names', { h: nH(), d: nD() });
-    $('stageSvg').innerHTML = stageSvg();
     $('ventSteps').innerHTML = ventSteps();
     var i, a = document.querySelectorAll('.nH'), b = document.querySelectorAll('.nD');
     for (i = 0; i < a.length; i++) { a[i].textContent = nH(); }
